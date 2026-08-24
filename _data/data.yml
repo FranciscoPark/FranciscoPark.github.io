@@ -28,6 +28,42 @@ career-profile:
   summary: |
     AI Engineer and LLM researcher working across the full model and service lifecycle: collecting and refining data, pretraining, post-training, evaluation, and production delivery. At Hanwha Systems, I build domain-specific AI agents and data pipelines for enterprise decision support. Previously, at SNU Thunder Lab, I contributed to Korean-English LLM development, long-context modeling, Korean evaluation benchmarks, and privacy-preserving NLP. I enjoy turning questions about what “should” work into measurable improvements in real systems.
 
+timeline:
+  title: Timeline
+  items:
+    - period: Mar 2017
+      label: Education
+      title: Yonsei University
+      detail: B.S. in Applied Statistics · Minor in Economics
+    - period: Nov 2018 – Jun 2020
+      label: Military service
+      title: Republic of Korea Army
+      detail: Infantry · Completed service as Sergeant
+    - period: Mar 2022 – Sep 2022
+      label: Training
+      title: En-CORE Academy
+      detail: 960-hour IoT · Big Data · AI developer training program
+    - period: Sep 2022 – Mar 2023
+      label: International experience
+      title: Purdue University
+      detail: Exchange student
+    - period: Feb 2023
+      label: Education
+      title: Yonsei University graduation
+      detail: B.S. in Applied Statistics · Minor in Economics
+    - period: Sep 2023 – Mar 2026
+      label: Graduate study
+      title: Seoul National University
+      detail: M.S. in Data Science · Five-semester program
+    - period: Sep 2024 – Dec 2025
+      label: Research
+      title: SNU Thunder Lab · CHAMP
+      detail: Korean-English LLM development, data curation, SFT, DPO, evaluation, and inference optimization
+    - period: Jan 2026 – Present
+      label: Career
+      title: Hanwha Systems ICT
+      detail: AI Engineer · AI agents, RAG, data pipelines, document parsing, and knowledge layers
+
 experiences:
   title: Experience
   info:

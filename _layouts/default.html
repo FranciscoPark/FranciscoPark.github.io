@@ -202,6 +202,32 @@
       padding: 8px 12px;
     }
 
+    .language-switcher {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 20;
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid #dce5ec;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(30,45,61,.12);
+    }
+    .language-switcher button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: transparent;
+      color: #7b8995;
+      font-size: .72em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .language-switcher button.active { background: #1e2d3d; color: #fff; }
+    [hidden] { display: none !important; }
+
     /* responsive */
     @media (max-width: 720px) {
       body { flex-direction: column; }
@@ -213,6 +239,11 @@
 <body>
 
 {% assign d = site.data.data %}
+
+<nav class="language-switcher" aria-label="Language">
+  <button type="button" data-language="en" class="active">EN</button>
+  <button type="button" data-language="ko">KR</button>
+</nav>
 
 <!-- LEFT SIDEBAR -->
 <aside class="sidebar">
@@ -288,7 +319,7 @@
 </aside>
 
 <!-- MAIN CONTENT -->
-<main class="main">
+<main id="content-en" class="main">
 
   {% assign cp = site.data.data["career-profile"] %}
   {% if cp %}
@@ -390,6 +421,100 @@
   {% endif %}
 
 </main>
+
+<main id="content-ko" class="main" hidden>
+  <section>
+    <h2>소개</h2>
+    <p class="about-text">데이터 수집·정제부터 사전학습, 후속학습, 평가, 실제 서비스 구축까지 LLM 전 과정을 경험한 AI Engineer이자 LLM 연구자입니다. 현재 한화시스템 ICT에서 도메인 특화 AI Agent와 데이터 파이프라인을 개발하고 있습니다. 서울대학교 Thunder Lab에서는 한국어·영어 LLM, 장문 문맥 모델링, 한국어 평가 벤치마크, 개인정보 비식별화 연구에 참여했습니다.</p>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div><span class="timeline-period">2017.03</span><span class="timeline-label">학력</span></div><h4>연세대학교 입학</h4><p>응용통계학 전공 · 경제학 부전공</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2018.11 – 2020.06</span><span class="timeline-label">군 복무</span></div><h4>대한민국 육군</h4><p>보병 · 병장 전역</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2022.03 – 2022.09</span><span class="timeline-label">교육</span></div><h4>엔코아 아카데미</h4><p>IoT·Bigdata·AI 개발자 양성 과정 960시간 수료</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2022.09 – 2023.03</span><span class="timeline-label">국제 경험</span></div><h4>Purdue University</h4><p>미국 교환학생</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2023.02</span><span class="timeline-label">학력</span></div><h4>연세대학교 졸업</h4><p>응용통계학과 학사 · 경제학 부전공</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2023.09 – 2026.03</span><span class="timeline-label">대학원</span></div><h4>서울대학교 데이터사이언스대학원</h4><p>데이터사이언스 석사 · 5학기 과정</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2024.09 – 2025.12</span><span class="timeline-label">연구</span></div><h4>서울대학교 Thunder Lab · CHAMP</h4><p>한국어·영어 LLM 개발, 데이터 정제, SFT·DPO, 평가 및 추론 최적화</p></div>
+      <div class="timeline-item"><div><span class="timeline-period">2026.01 – 현재</span><span class="timeline-label">경력</span></div><h4>한화시스템 ICT</h4><p>AI Engineer · AI Agent, RAG, 데이터 파이프라인, 문서 파싱, Knowledge Layer</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>경력</h2>
+    <div class="timeline-item"><h4>AI Engineer · AI Agent &amp; Data Pipeline</h4><div class="timeline-meta">한화시스템 ICT · 2026.01 – 현재</div><p>태양광 회사와 조선 회사의 AI 전환 과제를 수행하고 있습니다. API/RPA 수집, 중복 제거, LLM 필터링, DB 적재를 포함한 Databricks 파이프라인과 RAG·CoT 기반 보고서 Agent를 개발했습니다. PDF·PPTX·XLS·XLSX 문서 파싱 및 온톨로지 기반 Knowledge Layer도 설계하고 있습니다.</p></div>
+    <div class="timeline-item"><h4>AI/ML Researcher · CHAMP Project</h4><div class="timeline-meta">서울대학교 Thunder Lab · 2024.09 – 2025.12</div><p>3TB 규모 웹 데이터 정제, 토크나이저 설계, 한국어 SFT 데이터 생성, DPO, 분산 추론 최적화, 한국어 평가 벤치마크 연구에 참여했습니다.</p></div>
+    <div class="timeline-item"><h4>IoT·Bigdata·AI 개발자 양성 과정</h4><div class="timeline-meta">엔코아 아카데미 · 2022.03 – 2022.09</div><p>Python, 머신러닝, 빅데이터 처리, IoT, 자율주행 알고리즘을 학습한 960시간 교육 과정입니다.</p></div>
+  </section>
+
+  <section>
+    <h2>연구 하이라이트</h2>
+    <div class="research-item"><h4>TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</h4><div class="research-meta">EMNLP 2026 Findings · 2026.08.21 출판</div><p>RoPE와 NoPE를 헤드 단위로 동적 선택하는 경량 라우터를 제안해 장문 문맥 성능과 추론 효율을 개선했습니다.</p></div>
+    <div class="research-item"><h4>Llama-Thunder-LLM</h4><div class="research-meta">서울대학교 Thunder Lab · CHAMP</div><p>3TB 웹 데이터 정제, Thunder-Tok 토크나이저, 한국어 SFT 데이터, DPO와 분산 추론 최적화를 포함한 한국어·영어 기반 모델 개발 프로젝트입니다.</p></div>
+    <div class="research-item"><h4>SNU Thunder-DeID</h4><div class="research-meta">연구 및 프로젝트</div><p>한국 법원 판결문의 개인정보 자동 비식별화를 위한 라벨링 가이드라인, 데이터셋, NER 기반 탐지 및 유형 분류 모델을 구축했습니다.</p></div>
+  </section>
+
+  <section>
+    <h2>논문 및 제출</h2>
+    <div class="pub-item"><div class="pub-title"><a href="https://openreview.net/forum?id=QrnMm6ksA2" target="_blank">TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</a></div><div class="pub-authors">Youngjun Son, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">EMNLP 2026 Findings · 2026년 8월 21일 출판</div><div class="pub-description">장문 문맥 모델링을 위해 RoPE와 NoPE를 동적으로 선택하는 경량 라우팅 구조를 제안합니다.</div></div>
+    <div class="pub-item"><div class="pub-title"><a href="https://openreview.net/forum?id=oJ3rhISSqO" target="_blank">Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models</a></div><div class="pub-authors">Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee</div><div class="pub-venue">ICML 2026 Workshop · Accepted</div><div class="pub-description">지식·추론·문맥 이해·지시 따르기를 평가하는 9,396개 항목 규모의 한국어 벤치마크 모음입니다.</div></div>
+    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2510.24139" target="_blank">Beyond Line-Level Filtering for the Pretraining Corpora of LLMs</a></div><div class="pub-authors">Chanwoo Park, Suyoung Park, Yelim Ahn, Jongmin Kim, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">ACL ARR 2026 submission · Pretraining data quality</div><div class="pub-description">구조적으로 가치 있는 콘텐츠를 보존하는 패턴 기반 중복 제거 및 문장부호 필터링 방법을 제안합니다.</div></div>
+    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2510.24150" target="_blank">Ko-MuSR: A Multistep Soft Reasoning Benchmark for LLMs Capable of Understanding Korean</a></div><div class="pub-authors">Chanwoo Park, Suyoung Park, JiA Kang, Jongyeon Park, Sangho Kim, Hyunji M. Park, Sumin Bae, Mingyu Kang, Jaejin Lee</div><div class="pub-venue">ACL ARR submission · Korean reasoning evaluation</div><div class="pub-description">한국어 장문·다단계 비형식 추론을 보다 안정적으로 평가하기 위한 소프트 평가 벤치마크입니다.</div></div>
+    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2601.22699" target="_blank">Models Know Models Best: Evaluation via Model-Preferred Formats</a></div><div class="pub-authors">Joonhak Lee, Sungmok Jung, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">2026 · LLM evaluation</div><div class="pub-description">모델에 맞는 기호 선택·빈칸 완성 형식을 선택해 객관식 LLM 평가를 개선합니다.</div></div>
+  </section>
+
+  <section>
+    <h2>학력</h2>
+    <div class="timeline-item"><h4>데이터사이언스 석사</h4><div class="timeline-meta">서울대학교 · 2023.09 – 2026.03</div><p>LLM, 장문 문맥 모델링, 평가 및 데이터 품질을 중심으로 연구했습니다.</p></div>
+    <div class="timeline-item"><h4>응용통계학과 학사 · 경제학 부전공</h4><div class="timeline-meta">연세대학교 · 2017.03 – 2023.02</div><p>통계적 모델링, 정량 분석, 경제적 사고를 학습했습니다.</p></div>
+  </section>
+
+  <section>
+    <h2>주요 프로젝트</h2>
+    <p class="cat-heading">AI Agents</p>
+    <div class="project-grid">
+      <div class="project-card"><h4>Market Intelligence Agent</h4><p>웹 데이터 수집, Databricks 정제, Vector Search RAG, CoT 기반 시장 분석 보고서 생성 시스템입니다.</p></div>
+      <div class="project-card"><h4>Shipyard Process-Risk Knowledge Layer</h4><p>조선소 공정·설비·자재·Digital Twin 데이터를 Agent가 활용하도록 온톨로지와 Knowledge Layer를 설계했습니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/BKMS2" target="_blank">RAG with LangChain</a></h4><p>PDF를 벡터 데이터베이스로 변환하고 질의응답하는 LangChain 파이프라인입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra" target="_blank">KSPI NLP Competition</a></h4><p>KoBigBird, KoELECTRA, KoBERT 앙상블을 활용한 한국어 산업 분류 프로젝트입니다.</p></div>
+    </div>
+    <p class="cat-heading">Vision · Foundations · Reinforcement Learning · Data Science</p>
+    <div class="project-grid">
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/SurAI" target="_blank">SurAI — Tennis Court Detection</a></h4><p>YOLOv8과 PyTorch를 활용한 테니스 코트 및 공 검출 프로젝트입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/Style_Transfer_CNN.pdf" target="_blank">Style Transfer CNN</a></h4><p>CNN 기반 신경망 예술 스타일 전이 프로젝트입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl" target="_blank">ML/DL Implementations</a></h4><p>CNN, RNN, Seq2Seq, ViT, KNN 등을 직접 구현한 프로젝트입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/rl_mini_metro" target="_blank">RL Mini-Metro</a></h4><p>Mini Metro 게임을 학습하는 Deep Q-Network Agent입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/lol_champs" target="_blank">League of Legends EDA</a></h4><p>R과 ggplot2를 활용한 게임 챔피언 통계 탐색적 분석입니다.</p></div>
+      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb" target="_blank">K-Means Clustering</a></h4><p>scikit-learn을 활용한 IRIS 데이터셋 클러스터링입니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>기술 스택</h2>
+    <p class="about-text">Python, PyTorch, Hugging Face, LLM, RAG, CoT, SFT, DPO, LoRA, Databricks, FastAPI, MongoDB, vLLM, DeepSpeed, Slurm, CUDA, Kubernetes, Docker, Git, 통계 모델링, EDA, 강화학습</p>
+  </section>
+</main>
+
+<script>
+  (() => {
+    const english = document.getElementById('content-en');
+    const korean = document.getElementById('content-ko');
+    const buttons = document.querySelectorAll('[data-language]');
+    const setLanguage = (language) => {
+      const isKorean = language === 'ko';
+      english.hidden = isKorean;
+      korean.hidden = !isKorean;
+      document.documentElement.lang = isKorean ? 'ko' : 'en';
+      document.title = isKorean ? '박종연 — AI Engineer · LLM Researcher' : 'Jongyeon Park — AI Engineer · LLM Researcher';
+      buttons.forEach((button) => button.classList.toggle('active', button.dataset.language === language));
+      localStorage.setItem('profile-language', language);
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+    setLanguage(localStorage.getItem('profile-language') || 'en');
+  })();
+</script>
 
 </body>
 </html>

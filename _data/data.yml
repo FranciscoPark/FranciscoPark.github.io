@@ -65,7 +65,7 @@ research:
   title: Research highlights
   items:
     - title: "TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling"
-      meta: First author · EMNLP 2026 submission
+      meta: EMNLP 2026 Findings · Published Aug 21, 2026
       details: A lightweight head-wise router dynamically selects RoPE or NoPE to reduce attention decay in long contexts, improving RULER performance while accelerating inference by more than 10%.
     - title: Llama-Thunder-LLM
       meta: SNU Thunder Lab · CHAMP
@@ -78,9 +78,9 @@ publications:
   title: Publications & submissions
   papers:
     - title: "TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling"
-      link: "#"
-      authors: Jongyeon Park
-      conference: "EMNLP 2026 submission · First author"
+      link: "https://openreview.net/forum?id=QrnMm6ksA2"
+      authors: Youngjun Son, Jongyeon Park, Jaejin Lee
+      conference: "EMNLP 2026 Findings · Published Aug 21, 2026"
       description: A lightweight head-wise router dynamically selects RoPE or NoPE to improve long-context modeling while reducing inference cost.
     - title: "Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models"
       link: "https://openreview.net/forum?id=oJ3rhISSqO"

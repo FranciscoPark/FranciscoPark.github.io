@@ -123,6 +123,11 @@ publications:
       authors: Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee
       conference: "ICML 2026 Workshop · Accepted"
       description: A Korean benchmark suite covering knowledge, reasoning, contextual understanding, and instruction following across 9,396 items.
+    - title: "KBS: A Korean Benchmark Suite for Foundation Model Evaluation"
+      link: "#"
+      authors: Jongyeon Park
+      conference: "AACL-IJCNLP 2026 Main Conference · Accepted"
+      description: A Korean benchmark suite for evaluating foundation models across core capabilities with reliable, standardized protocols.
     - title: "Beyond Line-Level Filtering for the Pretraining Corpora of LLMs"
       link: "https://arxiv.org/abs/2510.24139"
       authors: Chanwoo Park, Suyoung Park, Yelim Ahn, Jongmin Kim, Jongyeon Park, Jaejin Lee

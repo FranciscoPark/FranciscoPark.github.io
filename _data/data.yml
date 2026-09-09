@@ -118,14 +118,9 @@ publications:
       authors: Youngjun Son, Jongyeon Park, Jaejin Lee
       conference: "EMNLP 2026 Findings · Published Aug 21, 2026"
       description: A lightweight head-wise router dynamically selects RoPE or NoPE to improve long-context modeling while reducing inference cost.
-    - title: "Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models"
+    - title: "KBS: A Korean Benchmark Suite for Foundation Model Evaluation"
       link: "https://openreview.net/forum?id=oJ3rhISSqO"
       authors: Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee
-      conference: "ICML 2026 Workshop · Accepted"
-      description: A Korean benchmark suite covering knowledge, reasoning, contextual understanding, and instruction following across 9,396 items.
-    - title: "KBS: A Korean Benchmark Suite for Foundation Model Evaluation"
-      link: "#"
-      authors: Jongyeon Park
       conference: "AACL-IJCNLP 2026 Main Conference · Accepted"
       description: A Korean benchmark suite for evaluating foundation models across core capabilities with reliable, standardized protocols.
     - title: "Beyond Line-Level Filtering for the Pretraining Corpora of LLMs"

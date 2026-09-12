@@ -101,7 +101,7 @@ research:
   title: Research highlights
   items:
     - title: "TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling"
-      meta: EMNLP 2026 Findings · Published Aug 21, 2026
+      meta: EMNLP 2026 Findings · Published Aug 21, 2026 · Last modified Sep 5, 2026
       details: A lightweight head-wise router dynamically selects RoPE or NoPE to reduce attention decay in long contexts, improving RULER performance while accelerating inference by more than 10%.
     - title: Llama-Thunder-LLM
       meta: SNU Thunder Lab · CHAMP
@@ -116,13 +116,13 @@ publications:
     - title: "TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling"
       link: "https://openreview.net/forum?id=QrnMm6ksA2"
       authors: Youngjun Son, Jongyeon Park, Jaejin Lee
-      conference: "EMNLP 2026 Findings · Published Aug 21, 2026"
+      conference: "EMNLP 2026 Findings · Published Aug 21, 2026 · Last modified Sep 5, 2026"
       description: A lightweight head-wise router dynamically selects RoPE or NoPE to improve long-context modeling while reducing inference cost.
     - title: "KBS: A Korean Benchmark Suite for Foundation Model Evaluation"
-      link: "https://openreview.net/forum?id=oJ3rhISSqO"
+      link: "https://openreview.net/forum?id=EtTA7pj1fm"
       authors: Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee
-      conference: "AACL-IJCNLP 2026 Main Conference · Accepted"
-      description: A Korean benchmark suite for evaluating foundation models across core capabilities with reliable, standardized protocols.
+      conference: "AACL-IJCNLP 2026 Main Conference · Published Sep 8, 2026 · Last modified Sep 8, 2026"
+      description: A Korean benchmark suite for evaluating foundation models across core capabilities with reliable, standardized protocols. Originally titled “Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models.”
     - title: "Beyond Line-Level Filtering for the Pretraining Corpora of LLMs"
       link: "https://arxiv.org/abs/2510.24139"
       authors: Chanwoo Park, Suyoung Park, Yelim Ahn, Jongmin Kim, Jongyeon Park, Jaejin Lee

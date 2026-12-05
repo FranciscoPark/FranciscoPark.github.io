@@ -1,526 +1,437 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ site.data.data.sidebar.name }} — {{ site.data.data.sidebar.tagline }}</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      color: #333;
-      display: flex;
-      min-height: 100vh;
-      background: #f4f6f8;
-    }
-
-    /* ── SIDEBAR ── */
-    .sidebar {
-      width: 290px;
-      min-width: 290px;
-      background: #1e2d3d;
-      color: #cdd6e0;
-      padding: 36px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    .sidebar h1 {
-      font-size: 1.4em;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .sidebar .tagline {
-      font-size: 0.82em;
-      color: #7fa3c0;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .sidebar .divider {
-      border: none;
-      border-top: 1px solid #2d4155;
-    }
-
-    .sidebar section h3 {
-      font-size: 0.72em;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: #7fa3c0;
-      margin-bottom: 10px;
-    }
-
-    .sidebar a { color: #5bafd6; text-decoration: none; }
-    .sidebar a:hover { color: #fff; }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 7px;
-      font-size: 0.85em;
-    }
-    .contact-item i { width: 14px; text-align: center; color: #7fa3c0; }
-
-    .tag-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .tag-list span {
-      font-size: 0.82em;
-      color: #cdd6e0;
-    }
-    .tag-list .sub { color: #7fa3c0; font-size: 0.78em; }
-
-    /* skill bars */
-    .skill-item { margin-bottom: 11px; }
-    .skill-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8em;
-      margin-bottom: 4px;
-      color: #cdd6e0;
-    }
-    .skill-label span:last-child { color: #7fa3c0; }
-    .bar-track { background: #2d4155; height: 4px; border-radius: 2px; }
-    .bar-fill  { background: #5bafd6; height: 4px; border-radius: 2px; }
-
-    /* ── MAIN ── */
-    .main {
-      flex: 1;
-      padding: 40px 48px;
-      max-width: 860px;
-    }
-
-    .main section { margin-bottom: 38px; }
-
-    .main h2 {
-      font-size: 1.1em;
-      font-weight: 700;
-      color: #1e2d3d;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #5bafd6;
-      margin-bottom: 18px;
-    }
-
-    /* about */
-    .about-text { line-height: 1.8; color: #555; }
-
-    /* publications */
-    .pub-item {
-      padding: 12px 14px;
-      border-left: 3px solid #5bafd6;
-      margin-bottom: 16px;
-      background: #fff;
-      border-radius: 0 4px 4px 0;
-    }
-    .pub-title a {
-      font-weight: 600;
-      color: #1e2d3d;
-      text-decoration: none;
-      font-size: 0.93em;
-      line-height: 1.4;
-    }
-    .pub-title a:hover { color: #5bafd6; }
-    .pub-authors { font-size: 0.78em; color: #888; margin-top: 4px; }
-    .pub-venue   { font-size: 0.78em; color: #5bafd6; margin-top: 3px; }
-    .pub-description { font-size: 0.82em; color: #666; line-height: 1.55; margin-top: 7px; }
-
-    /* research highlights */
-    .research-item {
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #eef7fb;
-      border: 1px solid #d6eaf3;
-      border-radius: 6px;
-    }
-    .research-item h4 { color: #1e2d3d; font-size: 0.93em; margin-bottom: 4px; }
-    .research-meta { color: #5bafd6; font-size: 0.78em; margin-bottom: 6px; }
-    .research-item p { color: #666; font-size: 0.82em; line-height: 1.6; }
-
-    /* timeline */
-    .timeline { position: relative; margin-left: 4px; padding-left: 24px; }
-    .timeline::before { content: ""; position: absolute; left: 5px; top: 4px; bottom: 6px; width: 2px; background: #d6eaf3; }
-    .timeline .timeline-item { position: relative; margin-bottom: 20px; }
-    .timeline .timeline-item::before { content: ""; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #5bafd6; border: 2px solid #f4f6f8; box-shadow: 0 0 0 2px #5bafd6; }
-    .timeline-period { color: #5bafd6; font-size: 0.75em; font-weight: 700; letter-spacing: 0.4px; }
-    .timeline-label { color: #999; font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.8px; margin-left: 8px; }
-    .timeline h4 { margin-top: 3px; }
-
-    /* projects */
-    .cat-heading {
-      font-size: 0.78em;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #5bafd6;
-      margin: 20px 0 10px;
-      font-weight: 600;
-    }
-    .cat-heading:first-of-type { margin-top: 0; }
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-    .project-card {
-      background: #fff;
-      border: 1px solid #e2e8ef;
-      border-radius: 6px;
-      padding: 14px 16px;
-    }
-    .project-card h4 { font-size: 0.88em; margin-bottom: 5px; }
-    .project-card h4 a { color: #1e2d3d; text-decoration: none; }
-    .project-card h4 a:hover { color: #5bafd6; }
-    .project-card p { font-size: 0.78em; color: #777; line-height: 1.55; }
-    .project-card p.project-stack { color: #5bafd6; margin-top: 6px; }
-
-    /* experience / education */
-    .timeline-item { margin-bottom: 22px; }
-    .timeline-item h4 { font-size: 0.95em; color: #1e2d3d; font-weight: 600; }
-    .timeline-meta { font-size: 0.8em; color: #888; margin: 3px 0 6px; }
-    .timeline-item p { font-size: 0.85em; color: #666; line-height: 1.65; }
-    .placeholder-box {
-      font-style: italic;
-      color: #bbb;
-      font-size: 0.82em;
-      border: 1px dashed #ddd;
-      border-radius: 4px;
-      padding: 8px 12px;
-    }
-
-    .language-switcher {
-      position: fixed;
-      top: 18px;
-      right: 24px;
-      z-index: 20;
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      background: rgba(255,255,255,.94);
-      border: 1px solid #dce5ec;
-      border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(30,45,61,.12);
-    }
-    .language-switcher button {
-      border: 0;
-      border-radius: 999px;
-      padding: 6px 10px;
-      background: transparent;
-      color: #7b8995;
-      font-size: .72em;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .language-switcher button.active { background: #1e2d3d; color: #fff; }
-    [hidden] { display: none !important; }
-
-    /* responsive */
-    @media (max-width: 720px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: relative; }
-      .main { padding: 24px 20px; }
-    }
-  </style>
+  {% assign d = site.data.data %}
+  <title>{{ d.sidebar.name }}, {{ d.sidebar.tagline | replace: " · ", " and " }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 
-{% assign d = site.data.data %}
+{% assign cp = d["career-profile"] %}
+{% assign summary = cp.summary | strip | split: " I enjoy " %}
 
-<nav class="language-switcher" aria-label="Language">
-  <button type="button" data-language="en" class="active">EN</button>
-  <button type="button" data-language="ko">KR</button>
-</nav>
-
-<!-- LEFT SIDEBAR -->
-<aside class="sidebar">
-
-  <div>
-    <h1>{{ d.sidebar.name }}</h1>
-    <p class="tagline">{{ d.sidebar.tagline }}</p>
+<header class="pill-nav">
+  <div class="pill-nav__bar">
+    <a class="pill-nav__mark" href="#top"><span class="l-en">{{ d.sidebar.name }}</span><span class="l-ko">박종연</span></a>
+    <nav class="pill-nav__links" aria-label="Sections">
+      <a class="l-en" href="#papers-en">Papers</a><a class="l-en" href="#projects-en">Projects</a><a class="l-en" href="#timeline-en">Timeline</a>
+      <a class="l-ko" href="#papers-ko">논문</a><a class="l-ko" href="#projects-ko">프로젝트</a><a class="l-ko" href="#timeline-ko">Timeline</a>
+    </nav>
+    <nav class="language-switcher" aria-label="Language">
+      <button type="button" data-language="en" class="active">EN</button>
+      <button type="button" data-language="ko">KR</button>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="mailto:{{ d.sidebar.email }}"><span class="l-en">Email</span><span class="l-ko">이메일</span></a>
   </div>
+</header>
 
-  <hr class="divider">
-
-  <section>
-    <h3>Contact</h3>
-    {% if d.sidebar.linkedin %}
-    <div class="contact-item">
-      <i class="fab fa-linkedin"></i>
-      <a href="https://linkedin.com/in/{{ d.sidebar.linkedin }}" target="_blank">LinkedIn</a>
-    </div>
-    {% endif %}
-    {% if d.sidebar.github %}
-    <div class="contact-item">
-      <i class="fab fa-github"></i>
-      <a href="https://github.com/{{ d.sidebar.github }}" target="_blank">{{ d.sidebar.github }}</a>
-    </div>
-    {% endif %}
-    {% if d.sidebar.email and d.sidebar.email != "" %}
-    <div class="contact-item">
-      <i class="fas fa-envelope"></i>
-      <a href="mailto:{{ d.sidebar.email }}">{{ d.sidebar.email }}</a>
-    </div>
-    {% endif %}
-  </section>
-
-  {% if d.sidebar.languages %}
-  <section>
-    <h3>{{ d.sidebar.languages.title }}</h3>
-    <div class="tag-list">
-      {% for lang in d.sidebar.languages.info %}
-      <span>{{ lang.idiom }} <span class="sub">— {{ lang.level }}</span></span>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  {% if d.sidebar.interests %}
-  <section>
-    <h3>{{ d.sidebar.interests.title }}</h3>
-    <div class="tag-list">
-      {% for interest in d.sidebar.interests.info %}
-      <span>{{ interest.item }}</span>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  {% if d.skills %}
-  <section>
-    <h3>{{ d.skills.title }}</h3>
-    {% for skill in d.skills.toolset %}
-    <div class="skill-item">
-      <div class="skill-label">
-        <span>{{ skill.name }}</span>
-        <span>{{ skill.level }}</span>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:{{ skill.level }}"></div>
+<!-- ENGLISH -->
+<main id="content-en">
+  <section class="hero container" id="top">
+    <div class="hero__head">
+      <h1>{{ d.sidebar.name }}</h1>
+      <div class="hero__aside">
+        <p class="lead">{{ site.description }}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:{{ d.sidebar.email }}">Write to me</a>
+          <a class="btn" href="https://github.com/{{ d.sidebar.github }}" target="_blank">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/{{ d.sidebar.linkedin }}" target="_blank">LinkedIn</a>
+        </div>
       </div>
     </div>
-    {% endfor %}
+    <div class="hero__field">
+      <table class="index">
+        <caption>{{ d.publications.title | replace: "&", "and" }}</caption>
+        <tbody>
+          {% for paper in d.publications.papers %}
+          {% assign parts = paper.conference | split: " · " %}
+          <tr>
+            <td class="index__venue">{{ parts.first }}</td>
+            <td class="index__title"><a href="#paper-{{ forloop.index }}">{{ paper.title }}</a></td>
+            <td>{% if paper.conference contains "Published" %}<span class="tag tag--in">Published</span>{% elsif paper.conference contains "submission" %}<span class="tag tag--out">Submitted</span>{% else %}<span class="tag">arXiv</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
-  {% endif %}
 
-</aside>
-
-<!-- MAIN CONTENT -->
-<main id="content-en" class="main">
-
-  {% assign cp = site.data.data["career-profile"] %}
   {% if cp %}
-  <section>
-    <h2>{{ cp.title }}</h2>
-    <p class="about-text">{{ cp.summary }}</p>
-  </section>
-  {% endif %}
-
-  {% if d.timeline %}
-  <section>
-    <h2>{{ d.timeline.title }}</h2>
-    <div class="timeline">
-      {% for item in d.timeline.items %}
-      <div class="timeline-item">
-        <div><span class="timeline-period">{{ item.period }}</span><span class="timeline-label">{{ item.label }}</span></div>
-        <h4>{{ item.title }}</h4>
-        <p>{{ item.detail }}</p>
-      </div>
-      {% endfor %}
+  <section class="section section--tight container">
+    <div class="profile">
+      <h2>{{ cp.title }}</h2>
+      <p class="statement">{{ summary[0] }}</p>
     </div>
-  </section>
-  {% endif %}
-
-  {% if d.research %}
-  <section>
-    <h2>{{ d.research.title }}</h2>
-    {% for item in d.research.items %}
-    <div class="research-item">
-      <h4>{{ item.title }}</h4>
-      <div class="research-meta">{{ item.meta }}</div>
-      <p>{{ item.details }}</p>
+    <div>
+        <div class="facts">
+          <div>
+            <h3>{{ d.sidebar.interests.title }}</h3>
+            <ul>{% for interest in d.sidebar.interests.info %}<li>{{ interest.item }}</li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h3>{{ d.sidebar.languages.title }}</h3>
+            <ul>{% for lang in d.sidebar.languages.info %}<li>{{ lang.idiom }}<span class="meta">{{ lang.level }}</span></li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h3>{{ d.education.title }}</h3>
+            <ul>{% for edu in d.education.info %}<li>{{ edu.degree | replace: " · ", ", " }}<span class="meta">{{ edu.university }}</span><span class="meta">{{ edu.time | replace: " – ", " to " }}</span><span class="meta">{{ edu.details }}</span></li>{% endfor %}</ul>
+          </div>
+        </div>
     </div>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {% if d.publications %}
-  <section>
-    <h2>{{ d.publications.title }}</h2>
-    {% for paper in d.publications.papers %}
-    <div class="pub-item">
-      <div class="pub-title">
-        {% if paper.link and paper.link != "#" %}<a href="{{ paper.link }}" target="_blank">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
-      </div>
-      <div class="pub-authors">{{ paper.authors }}</div>
-      <div class="pub-venue">{{ paper.conference }}</div>
-      {% if paper.description %}<div class="pub-description">{{ paper.description }}</div>{% endif %}
-    </div>
-    {% endfor %}
   </section>
   {% endif %}
 
   {% if d.experiences %}
-  <section>
-    <h2>{{ d.experiences.title }}</h2>
-    {% for exp in d.experiences.info %}
-    <div class="timeline-item">
-      <h4>{{ exp.role }}</h4>
-      <div class="timeline-meta">{{ exp.company }} &middot; {{ exp.time }}</div>
-      <p>{{ exp.details }}</p>
-    </div>
-    {% endfor %}
+  <section class="section container">
+    <div class="section__head"><h2>{{ d.experiences.title }}</h2></div>
+    <ol class="rows rows--case">
+      {% for exp in d.experiences.info %}
+      {% assign role = exp.role | split: " · " %}
+      <li>
+        <div>
+          <p class="meta">{{ exp.time | replace: " – ", " to " }}</p>
+          <p class="meta">{{ exp.company | replace: " · ", ", " }}</p>
+        </div>
+        <div>
+          <h3>{{ role[0] }}</h3>
+          {% if role.size > 1 %}<p class="meta">{{ role | shift | join: ", " }}</p>{% endif %}
+          <p>{{ exp.details | strip }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
   </section>
   {% endif %}
 
-  {% if d.education %}
-  <section>
-    <h2>{{ d.education.title }}</h2>
-    {% for edu in d.education.info %}
-    <div class="timeline-item">
-      <h4>{{ edu.degree }}</h4>
-      <div class="timeline-meta">{{ edu.university }} &middot; {{ edu.time }}</div>
-      <p>{{ edu.details }}</p>
+  {% if d.research %}
+  <section class="section container">
+    <div>
+      <div class="section__head"><h2>{{ d.research.title }}</h2></div>
+      <div class="trio">
+        {% for item in d.research.items %}
+        <article>
+          <h3>{{ item.title }}</h3>
+          <p class="meta">{{ item.meta | split: " · " | first }}</p>
+          <p>{{ item.details }}</p>
+        </article>
+        {% endfor %}
+      </div>
     </div>
-    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if d.publications %}
+  <section class="section container" id="papers-en">
+    <div class="section__head"><h2>{{ d.publications.title | replace: "&", "and" }}</h2></div>
+    <ol class="rows papers">
+      {% for paper in d.publications.papers %}
+      {% assign parts = paper.conference | split: " · " %}
+      <li id="paper-{{ forloop.index }}">
+        <div>
+          <p class="venue">{{ parts.first }}</p>
+          {% for p in parts offset: 1 %}<p class="meta">{{ p }}</p>{% endfor %}
+        </div>
+        <div>
+          <h3>{% if paper.link and paper.link != "#" %}<a href="{{ paper.link }}" target="_blank">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+          <p class="meta authors">{{ paper.authors }}</p>
+          {% if paper.description %}<p>{{ paper.description }}</p>{% endif %}
+        </div>
+        <div class="state">{% if paper.conference contains "Published" %}<span class="tag tag--in">Published</span>{% elsif paper.conference contains "submission" %}<span class="tag tag--out">Submitted</span>{% else %}<span class="tag">arXiv</span>{% endif %}</div>
+      </li>
+      {% endfor %}
+    </ol>
   </section>
   {% endif %}
 
   {% if d.projects %}
-  <section>
-    <h2>{{ d.projects.title }}</h2>
-    {% assign cat_order = "AI Agents,Vision,Foundations,Reinforcement Learning,Data Science,Side projects" | split: "," %}
-    {% for cat in cat_order %}
-      {% assign cat_projects = d.projects.assignments | where: "category", cat %}
-      {% if cat_projects.size > 0 %}
-      <p class="cat-heading">{{ cat }}</p>
-      <div class="project-grid">
-        {% for project in cat_projects %}
-        <div class="project-card">
-          <h4><a href="{{ project.link }}" target="_blank">{{ project.title }}</a></h4>
-          <p>{{ project.tagline }}</p>
-          {% if project.stack %}<p class="project-stack">{{ project.stack }}</p>{% endif %}
+  <section class="band" id="projects-en"><div class="container">
+    <div class="section__head"><h2>{{ d.projects.title }}</h2></div>
+    <div class="filter">
+      <label for="filter-en">Narrow the list</label>
+      <input id="filter-en" type="search" placeholder="RAG, YOLOv8, React" autocomplete="off" data-filter="shelf-en">
+    </div>
+    <div class="shelf" id="shelf-en">
+      {% assign cat_order = "AI Agents,Vision,Foundations,Reinforcement Learning,Data Science,Side projects" | split: "," %}
+      {% for cat in cat_order %}
+        {% assign cat_projects = d.projects.assignments | where: "category", cat %}
+        {% if cat_projects.size > 0 %}
+        <div class="shelf__group">
+          <h3>{{ cat }}</h3>
+          <ul>
+            {% for project in cat_projects %}
+            <li>
+              <span>{% if project.link and project.link != "#" %}<a href="{{ project.link }}" target="_blank">{{ project.title | replace: " — ", ": " }}</a>{% else %}{{ project.title | replace: " — ", ": " }}{% endif %}</span>
+              <span>{{ project.tagline | replace: "2–6", "2 to 6" | replace: "–", "-" }}{% if project.stack %}<span class="meta" style="display:block">{{ project.stack | replace: " · ", ", " }}</span>{% endif %}</span>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
-        {% endfor %}
+        {% endif %}
+      {% endfor %}
+      <p class="shelf__none" hidden>Nothing on the list matches that.</p>
+    </div>
+  </div></section>
+  {% endif %}
+
+  {% if d.timeline %}
+  <section class="section container" id="timeline-en">
+    <div class="split">
+      <div>
+        <h2>{{ d.timeline.title }}</h2>
+        <table class="timetable">
+          <tbody>
+            {% for item in d.timeline.items %}
+            <tr>
+              <td>{% if item.period contains "Present" %}<span class="tag tag--in">{{ item.period | replace: " – ", " to " }}</span>{% else %}<span class="mono">{{ item.period | replace: " – ", " to " }}</span>{% endif %}</td>
+              <td>{{ item.label }}</td>
+              <td><strong>{{ item.title | replace: " · ", ", " }}</strong><span class="meta">{{ item.detail | replace: " · ", ", " }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if d.skills %}
+      <div>
+        <h2>{{ d.skills.title }}</h2>
+        <ul class="toolkit">
+          {% for skill in d.skills.toolset %}
+          <li><span>{{ skill.name | replace: " · ", ", " }}</span><span class="mono">{{ skill.level }}</span></li>
+          {% endfor %}
+        </ul>
       </div>
       {% endif %}
-    {% endfor %}
+    </div>
   </section>
   {% endif %}
 
+  <footer class="close">
+    <div class="container">
+      <p class="close__line">I enjoy {{ summary[1] }}</p>
+      <div class="close__links">
+        <a href="mailto:{{ d.sidebar.email }}">{{ d.sidebar.email }}</a>
+        <a href="https://github.com/{{ d.sidebar.github }}" target="_blank">github.com/{{ d.sidebar.github }}</a>
+        <a href="https://linkedin.com/in/{{ d.sidebar.linkedin }}" target="_blank">LinkedIn</a>
+      </div>
+      <p class="close__name">{{ d.footer }}</p>
+    </div>
+  </footer>
 </main>
 
-<main id="content-ko" class="main" hidden>
-  <section>
-    <h2>소개</h2>
-    <p class="about-text">데이터 수집·정제부터 사전학습, 후속학습, 평가, 실제 서비스 구축까지 LLM 전 과정을 경험한 AI Engineer이자 LLM 연구자입니다. 현재 한화시스템 ICT에서 도메인 특화 AI Agent와 데이터 파이프라인을 개발하고 있습니다. 서울대학교 Thunder Lab에서는 한국어·영어 LLM, 장문 문맥 모델링, 한국어 평가 벤치마크, 개인정보 비식별화 연구에 참여했습니다.</p>
-  </section>
-
-  <section>
-    <h2>Timeline</h2>
-    <div class="timeline">
-      <div class="timeline-item"><div><span class="timeline-period">2017.03</span><span class="timeline-label">학력</span></div><h4>연세대학교 입학</h4><p>응용통계학 전공 · 경제학 부전공</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2018.11 – 2020.06</span><span class="timeline-label">군 복무</span></div><h4>대한민국 육군</h4><p>보병 · 병장 전역</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2022.03 – 2022.09</span><span class="timeline-label">교육</span></div><h4>엔코아 아카데미</h4><p>IoT·Bigdata·AI 개발자 양성 과정 960시간 수료</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2022.09 – 2023.03</span><span class="timeline-label">국제 경험</span></div><h4>Purdue University</h4><p>미국 교환학생</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2023.02</span><span class="timeline-label">학력</span></div><h4>연세대학교 졸업</h4><p>응용통계학과 학사 · 경제학 부전공</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2023.09 – 2026.03</span><span class="timeline-label">대학원</span></div><h4>서울대학교 데이터사이언스대학원</h4><p>데이터사이언스 석사 · 5학기 과정</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2024.09 – 2025.12</span><span class="timeline-label">연구</span></div><h4>서울대학교 Thunder Lab · CHAMP</h4><p>한국어·영어 LLM 개발, 데이터 정제, SFT·DPO, 평가 및 추론 최적화</p></div>
-      <div class="timeline-item"><div><span class="timeline-period">2026.01 – 현재</span><span class="timeline-label">경력</span></div><h4>한화시스템 ICT</h4><p>AI Engineer · AI Agent, RAG, 데이터 파이프라인, 문서 파싱, Knowledge Layer</p></div>
+<!-- KOREAN -->
+<main id="content-ko" hidden>
+  <section class="hero container" id="top-ko">
+    <div class="hero__head">
+      <h1>박종연</h1>
+      <div class="hero__aside">
+        <p class="lead">AI Engineer, LLM Researcher</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:{{ d.sidebar.email }}">이메일 보내기</a>
+          <a class="btn" href="https://github.com/{{ d.sidebar.github }}" target="_blank">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/{{ d.sidebar.linkedin }}" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__field">
+      <table class="index">
+        <caption>논문 및 제출</caption>
+        <tbody>
+          <tr><td class="index__venue">EMNLP 2026 Findings</td><td class="index__title"><a href="#paper-ko-1">TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</a></td><td><span class="tag tag--in">출판</span></td></tr>
+          <tr><td class="index__venue">AACL-IJCNLP 2026 Main Conference</td><td class="index__title"><a href="#paper-ko-2">KBS: A Korean Benchmark Suite for Foundation Model Evaluation</a></td><td><span class="tag tag--in">출판</span></td></tr>
+          <tr><td class="index__venue">ACL ARR 2026 submission</td><td class="index__title"><a href="#paper-ko-3">Beyond Line-Level Filtering for the Pretraining Corpora of LLMs</a></td><td><span class="tag tag--out">제출</span></td></tr>
+          <tr><td class="index__venue">ACL ARR submission</td><td class="index__title"><a href="#paper-ko-4">Ko-MuSR: A Multistep Soft Reasoning Benchmark for LLMs Capable of Understanding Korean</a></td><td><span class="tag tag--out">제출</span></td></tr>
+          <tr><td class="index__venue">2026</td><td class="index__title"><a href="#paper-ko-5">Models Know Models Best: Evaluation via Model-Preferred Formats</a></td><td><span class="tag">arXiv</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section>
-    <h2>경력</h2>
-    <div class="timeline-item"><h4>AI Engineer · AI Agent &amp; Data Pipeline</h4><div class="timeline-meta">한화시스템 ICT · 2026.01 – 현재</div><p>태양광 회사와 조선 회사의 AI 전환 과제를 수행하고 있습니다. API/RPA 수집, 중복 제거, LLM 필터링, DB 적재를 포함한 Databricks 파이프라인과 RAG·CoT 기반 보고서 Agent를 개발했습니다. PDF·PPTX·XLS·XLSX 문서 파싱 및 온톨로지 기반 Knowledge Layer도 설계하고 있습니다.</p></div>
-    <div class="timeline-item"><h4>AI/ML Researcher · CHAMP Project</h4><div class="timeline-meta">서울대학교 Thunder Lab · 2024.09 – 2025.12</div><p>3TB 규모 웹 데이터 정제, 토크나이저 설계, 한국어 SFT 데이터 생성, DPO, 분산 추론 최적화, 한국어 평가 벤치마크 연구에 참여했습니다.</p></div>
-    <div class="timeline-item"><h4>IoT·Bigdata·AI 개발자 양성 과정</h4><div class="timeline-meta">엔코아 아카데미 · 2022.03 – 2022.09</div><p>Python, 머신러닝, 빅데이터 처리, IoT, 자율주행 알고리즘을 학습한 960시간 교육 과정입니다.</p></div>
-  </section>
-
-  <section>
-    <h2>연구 하이라이트</h2>
-    <div class="research-item"><h4>TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</h4><div class="research-meta">EMNLP 2026 Findings · 2026.08.21 출판</div><p>RoPE와 NoPE를 헤드 단위로 동적 선택하는 경량 라우터를 제안해 장문 문맥 성능과 추론 효율을 개선했습니다.</p></div>
-    <div class="research-item"><h4>Llama-Thunder-LLM</h4><div class="research-meta">서울대학교 Thunder Lab · CHAMP</div><p>3TB 웹 데이터 정제, Thunder-Tok 토크나이저, 한국어 SFT 데이터, DPO와 분산 추론 최적화를 포함한 한국어·영어 기반 모델 개발 프로젝트입니다.</p></div>
-    <div class="research-item"><h4>SNU Thunder-DeID</h4><div class="research-meta">연구 및 프로젝트</div><p>한국 법원 판결문의 개인정보 자동 비식별화를 위한 라벨링 가이드라인, 데이터셋, NER 기반 탐지 및 유형 분류 모델을 구축했습니다.</p></div>
-  </section>
-
-  <section>
-    <h2>논문 및 제출</h2>
-    <div class="pub-item"><div class="pub-title"><a href="https://openreview.net/forum?id=QrnMm6ksA2" target="_blank">TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</a></div><div class="pub-authors">Youngjun Son, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">EMNLP 2026 Findings · Published Aug 21, 2026 · Last modified Sep 5, 2026</div><div class="pub-description">장문 문맥 모델링을 위해 RoPE와 NoPE를 동적으로 선택하는 경량 라우팅 구조를 제안합니다.</div></div>
-    <div class="pub-item"><div class="pub-title"><a href="https://openreview.net/forum?id=EtTA7pj1fm" target="_blank">KBS: A Korean Benchmark Suite for Foundation Model Evaluation</a></div><div class="pub-authors">Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee</div><div class="pub-venue">AACL-IJCNLP 2026 Main Conference · Published Sep 8, 2026 · Last modified Sep 8, 2026</div><div class="pub-description">파운데이션 모델의 핵심 능력을 신뢰성 있고 표준화된 프로토콜로 평가하기 위한 한국어 벤치마크 모음입니다. 기존 제목은 “Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models”였으며, 중국 헝친에서 열리는 AACL-IJCNLP 2026 메인 컨퍼런스 논문으로 출판되었습니다.</div></div>
-    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2510.24139" target="_blank">Beyond Line-Level Filtering for the Pretraining Corpora of LLMs</a></div><div class="pub-authors">Chanwoo Park, Suyoung Park, Yelim Ahn, Jongmin Kim, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">ACL ARR 2026 submission · Pretraining data quality</div><div class="pub-description">구조적으로 가치 있는 콘텐츠를 보존하는 패턴 기반 중복 제거 및 문장부호 필터링 방법을 제안합니다.</div></div>
-    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2510.24150" target="_blank">Ko-MuSR: A Multistep Soft Reasoning Benchmark for LLMs Capable of Understanding Korean</a></div><div class="pub-authors">Chanwoo Park, Suyoung Park, JiA Kang, Jongyeon Park, Sangho Kim, Hyunji M. Park, Sumin Bae, Mingyu Kang, Jaejin Lee</div><div class="pub-venue">ACL ARR submission · Korean reasoning evaluation</div><div class="pub-description">한국어 장문·다단계 비형식 추론을 보다 안정적으로 평가하기 위한 소프트 평가 벤치마크입니다.</div></div>
-    <div class="pub-item"><div class="pub-title"><a href="https://arxiv.org/abs/2601.22699" target="_blank">Models Know Models Best: Evaluation via Model-Preferred Formats</a></div><div class="pub-authors">Joonhak Lee, Sungmok Jung, Jongyeon Park, Jaejin Lee</div><div class="pub-venue">2026 · LLM evaluation</div><div class="pub-description">모델에 맞는 기호 선택·빈칸 완성 형식을 선택해 객관식 LLM 평가를 개선합니다.</div></div>
-  </section>
-
-  <section>
-    <h2>학력</h2>
-    <div class="timeline-item"><h4>데이터사이언스 석사</h4><div class="timeline-meta">서울대학교 · 2023.09 – 2026.03</div><p>LLM, 장문 문맥 모델링, 평가 및 데이터 품질을 중심으로 연구했습니다.</p></div>
-    <div class="timeline-item"><h4>응용통계학과 학사 · 경제학 부전공</h4><div class="timeline-meta">연세대학교 · 2017.03 – 2023.02</div><p>통계적 모델링, 정량 분석, 경제적 사고를 학습했습니다.</p></div>
-  </section>
-
-  <section>
-    <h2>주요 프로젝트</h2>
-    <p class="cat-heading">AI Agents</p>
-    <div class="project-grid">
-      <div class="project-card"><h4>Market Intelligence Agent</h4><p>웹 데이터 수집, Databricks 정제, Vector Search RAG, CoT 기반 시장 분석 보고서 생성 시스템입니다.</p></div>
-      <div class="project-card"><h4>Shipyard Process-Risk Knowledge Layer</h4><p>조선소 공정·설비·자재·Digital Twin 데이터를 Agent가 활용하도록 온톨로지와 Knowledge Layer를 설계했습니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/BKMS2" target="_blank">RAG with LangChain</a></h4><p>PDF를 벡터 데이터베이스로 변환하고 질의응답하는 LangChain 파이프라인입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra" target="_blank">KSPI NLP Competition</a></h4><p>KoBigBird, KoELECTRA, KoBERT 앙상블을 활용한 한국어 산업 분류 프로젝트입니다.</p></div>
+  <section class="section section--tight container">
+    <div class="profile">
+      <h2>소개</h2>
+      <p class="statement">데이터 수집·정제부터 사전학습, 후속학습, 평가, 실제 서비스 구축까지 LLM 전 과정을 경험한 AI Engineer이자 LLM 연구자입니다. 현재 한화시스템 ICT에서 도메인 특화 AI Agent와 데이터 파이프라인을 개발하고 있습니다. 서울대학교 Thunder Lab에서는 한국어·영어 LLM, 장문 문맥 모델링, 한국어 평가 벤치마크, 개인정보 비식별화 연구에 참여했습니다.</p>
     </div>
-    <p class="cat-heading">Vision · Foundations · Reinforcement Learning · Data Science</p>
-    <div class="project-grid">
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/SurAI" target="_blank">SurAI — Tennis Court Detection</a></h4><p>YOLOv8과 PyTorch를 활용한 테니스 코트 및 공 검출 프로젝트입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/Style_Transfer_CNN.pdf" target="_blank">Style Transfer CNN</a></h4><p>CNN 기반 신경망 예술 스타일 전이 프로젝트입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl" target="_blank">ML/DL Implementations</a></h4><p>CNN, RNN, Seq2Seq, ViT, KNN 등을 직접 구현한 프로젝트입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/rl_mini_metro" target="_blank">RL Mini-Metro</a></h4><p>Mini Metro 게임을 학습하는 Deep Q-Network Agent입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/lol_champs" target="_blank">League of Legends EDA</a></h4><p>R과 ggplot2를 활용한 게임 챔피언 통계 탐색적 분석입니다.</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb" target="_blank">K-Means Clustering</a></h4><p>scikit-learn을 활용한 IRIS 데이터셋 클러스터링입니다.</p></div>
-    </div>
-    <p class="cat-heading">사이드 프로젝트</p>
-    <div class="project-grid">
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/tilewise" target="_blank">Tilewise</a></h4><p>직접 만든 2~6인용 브라우저 타일 러미 게임입니다. 혼자 컴퓨터 플레이어와 하거나, 내 컴퓨터에 작은 서버를 띄워 친구들과 온라인으로 할 수 있습니다.</p><p class="project-stack">TypeScript · React · Node.js · WebSocket · Vite</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/bok-reports" target="_blank">bok-reports</a></h4><p>한국은행 조사연구 자료를 검색하고 PDF를 한 번에 하나씩 받는 Claude Code 스킬입니다(비공식). 한국은행과 무관합니다.</p><p class="project-stack">Python 표준 라이브러리 · Claude Code 플러그인</p></div>
-      <div class="project-card"><h4><a href="https://github.com/FranciscoPark/lolontology" target="_blank">Rift Draft</a></h4><p>롤 밴픽 단계에서 쓰는 개인용 로컬 웹앱입니다. 내 챔피언 풀·숙련도·조합과 KR 솔로 랭크 골드 메타 통계(요청 기준)를 반영해 다음 픽 후보를 비교하고, 아이템 초안과 챔피언·아이템 관계 그래프를 보여 줍니다. <a href="https://franciscopark.github.io/lolontology/" target="_blank">웹 데모</a>. Riot Games의 보증을 받지 않았으며 OP.GG와 제휴 관계가 없습니다.</p><p class="project-stack">JavaScript (ES 모듈) · Node.js · HTML/CSS · GitHub Pages</p></div>
+    <div>
+        <div class="facts">
+          <div>
+            <h3>{{ d.sidebar.interests.title }}</h3>
+            <ul>{% for interest in d.sidebar.interests.info %}<li>{{ interest.item }}</li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h3>{{ d.sidebar.languages.title }}</h3>
+            <ul>{% for lang in d.sidebar.languages.info %}<li>{{ lang.idiom }}<span class="meta">{{ lang.level }}</span></li>{% endfor %}</ul>
+          </div>
+          <div>
+            <h3>학력</h3>
+            <ul>
+              <li>데이터사이언스 석사<span class="meta">서울대학교</span><span class="meta">2023.09 ~ 2026.03</span><span class="meta">LLM, 장문 문맥 모델링, 평가 및 데이터 품질을 중심으로 연구했습니다.</span></li>
+              <li>응용통계학과 학사, 경제학 부전공<span class="meta">연세대학교</span><span class="meta">2017.03 ~ 2023.02</span><span class="meta">통계적 모델링, 정량 분석, 경제적 사고를 학습했습니다.</span></li>
+            </ul>
+          </div>
+        </div>
     </div>
   </section>
 
-  <section>
-    <h2>기술 스택</h2>
-    <p class="about-text">Python, PyTorch, Hugging Face, LLM, RAG, CoT, SFT, DPO, LoRA, Databricks, FastAPI, MongoDB, vLLM, DeepSpeed, Slurm, CUDA, Kubernetes, Docker, Git, 통계 모델링, EDA, 강화학습</p>
+  <section class="section container">
+    <div class="section__head"><h2>경력</h2></div>
+    <ol class="rows rows--case">
+      <li><div><p class="meta">2026.01 ~ 현재</p><p class="meta">한화시스템 ICT</p></div><div><h3>AI Engineer</h3><p class="meta">AI Agent &amp; Data Pipeline</p><p>태양광 회사와 조선 회사의 AI 전환 과제를 수행하고 있습니다. API/RPA 수집, 중복 제거, LLM 필터링, DB 적재를 포함한 Databricks 파이프라인과 RAG·CoT 기반 보고서 Agent를 개발했습니다. PDF·PPTX·XLS·XLSX 문서 파싱 및 온톨로지 기반 Knowledge Layer도 설계하고 있습니다.</p></div></li>
+      <li><div><p class="meta">2024.09 ~ 2025.12</p><p class="meta">서울대학교 Thunder Lab</p></div><div><h3>AI/ML Researcher</h3><p class="meta">CHAMP Project</p><p>3TB 규모 웹 데이터 정제, 토크나이저 설계, 한국어 SFT 데이터 생성, DPO, 분산 추론 최적화, 한국어 평가 벤치마크 연구에 참여했습니다.</p></div></li>
+      <li><div><p class="meta">2022.03 ~ 2022.09</p><p class="meta">엔코아 아카데미</p></div><div><h3>IoT·Bigdata·AI 개발자 양성 과정</h3><p>Python, 머신러닝, 빅데이터 처리, IoT, 자율주행 알고리즘을 학습한 960시간 교육 과정입니다.</p></div></li>
+    </ol>
   </section>
+
+  <section class="section container">
+    <div>
+      <div class="section__head"><h2>연구 하이라이트</h2></div>
+      <div class="trio">
+        <article><h3>TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</h3><p class="meta">EMNLP 2026 Findings, 2026.08.21 출판</p><p>RoPE와 NoPE를 헤드 단위로 동적 선택하는 경량 라우터를 제안해 장문 문맥 성능과 추론 효율을 개선했습니다.</p></article>
+        <article><h3>Llama-Thunder-LLM</h3><p class="meta">서울대학교 Thunder Lab, CHAMP</p><p>3TB 웹 데이터 정제, Thunder-Tok 토크나이저, 한국어 SFT 데이터, DPO와 분산 추론 최적화를 포함한 한국어·영어 기반 모델 개발 프로젝트입니다.</p></article>
+        <article><h3>SNU Thunder-DeID</h3><p class="meta">연구 및 프로젝트</p><p>한국 법원 판결문의 개인정보 자동 비식별화를 위한 라벨링 가이드라인, 데이터셋, NER 기반 탐지 및 유형 분류 모델을 구축했습니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="papers-ko">
+    <div class="section__head"><h2>논문 및 제출</h2></div>
+    <ol class="rows papers">
+      <li id="paper-ko-1"><div><p class="venue">EMNLP 2026 Findings</p><p class="meta">Published Aug 21, 2026</p><p class="meta">Last modified Sep 5, 2026</p></div><div><h3><a href="https://openreview.net/forum?id=QrnMm6ksA2" target="_blank">TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</a></h3><p class="meta authors">Youngjun Son, Jongyeon Park, Jaejin Lee</p><p>장문 문맥 모델링을 위해 RoPE와 NoPE를 동적으로 선택하는 경량 라우팅 구조를 제안합니다.</p></div><div class="state"><span class="tag tag--in">출판</span></div></li>
+      <li id="paper-ko-2"><div><p class="venue">AACL-IJCNLP 2026 Main Conference</p><p class="meta">Published Sep 8, 2026</p><p class="meta">Last modified Sep 8, 2026</p></div><div><h3><a href="https://openreview.net/forum?id=EtTA7pj1fm" target="_blank">KBS: A Korean Benchmark Suite for Foundation Model Evaluation</a></h3><p class="meta authors">Yeonkyoung So, Jongmin Kim, Sungmok Jung, Gyuseong Lee, Sangho Kim, Jongyeon Park, Joonhak Lee, Seho Pyo, Gyeongje Cho, Seorin Kim, Jisoo Kim, Suyoung Park, Hyunji M. Park, Yelim Ahn, Yeongho Seo, Jaejin Lee</p><p>파운데이션 모델의 핵심 능력을 신뢰성 있고 표준화된 프로토콜로 평가하기 위한 한국어 벤치마크 모음입니다. 기존 제목은 “Constructing Thunder Korean Benchmark Suite for Reliable Evaluation of Foundation Models”였으며, 중국 헝친에서 열리는 AACL-IJCNLP 2026 메인 컨퍼런스 논문으로 출판되었습니다.</p></div><div class="state"><span class="tag tag--in">출판</span></div></li>
+      <li id="paper-ko-3"><div><p class="venue">ACL ARR 2026 submission</p><p class="meta">Pretraining data quality</p></div><div><h3><a href="https://arxiv.org/abs/2510.24139" target="_blank">Beyond Line-Level Filtering for the Pretraining Corpora of LLMs</a></h3><p class="meta authors">Chanwoo Park, Suyoung Park, Yelim Ahn, Jongmin Kim, Jongyeon Park, Jaejin Lee</p><p>구조적으로 가치 있는 콘텐츠를 보존하는 패턴 기반 중복 제거 및 문장부호 필터링 방법을 제안합니다.</p></div><div class="state"><span class="tag tag--out">제출</span></div></li>
+      <li id="paper-ko-4"><div><p class="venue">ACL ARR submission</p><p class="meta">Korean reasoning evaluation</p></div><div><h3><a href="https://arxiv.org/abs/2510.24150" target="_blank">Ko-MuSR: A Multistep Soft Reasoning Benchmark for LLMs Capable of Understanding Korean</a></h3><p class="meta authors">Chanwoo Park, Suyoung Park, JiA Kang, Jongyeon Park, Sangho Kim, Hyunji M. Park, Sumin Bae, Mingyu Kang, Jaejin Lee</p><p>한국어 장문·다단계 비형식 추론을 보다 안정적으로 평가하기 위한 소프트 평가 벤치마크입니다.</p></div><div class="state"><span class="tag tag--out">제출</span></div></li>
+      <li id="paper-ko-5"><div><p class="venue">2026</p><p class="meta">LLM evaluation</p></div><div><h3><a href="https://arxiv.org/abs/2601.22699" target="_blank">Models Know Models Best: Evaluation via Model-Preferred Formats</a></h3><p class="meta authors">Joonhak Lee, Sungmok Jung, Jongyeon Park, Jaejin Lee</p><p>모델에 맞는 기호 선택·빈칸 완성 형식을 선택해 객관식 LLM 평가를 개선합니다.</p></div><div class="state"><span class="tag">arXiv</span></div></li>
+    </ol>
+  </section>
+
+  <section class="band" id="projects-ko"><div class="container">
+    <div class="section__head"><h2>주요 프로젝트</h2></div>
+    <div class="filter">
+      <label for="filter-ko">목록 좁히기</label>
+      <input id="filter-ko" type="search" placeholder="RAG, YOLOv8, React" autocomplete="off" data-filter="shelf-ko">
+    </div>
+    <div class="shelf" id="shelf-ko">
+      <div class="shelf__group">
+        <h3>AI Agents</h3>
+        <ul>
+          <li><span>Market Intelligence Agent</span><span>웹 데이터 수집, Databricks 정제, Vector Search RAG, CoT 기반 시장 분석 보고서 생성 시스템입니다.</span></li>
+          <li><span>Shipyard Process-Risk Knowledge Layer</span><span>조선소 공정·설비·자재·Digital Twin 데이터를 Agent가 활용하도록 온톨로지와 Knowledge Layer를 설계했습니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/BKMS2" target="_blank">RAG with LangChain</a></span><span>PDF를 벡터 데이터베이스로 변환하고 질의응답하는 LangChain 파이프라인입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra" target="_blank">KSPI NLP Competition</a></span><span>KoBigBird, KoELECTRA, KoBERT 앙상블을 활용한 한국어 산업 분류 프로젝트입니다.</span></li>
+        </ul>
+      </div>
+      <div class="shelf__group">
+        <h3>Vision, Foundations, Reinforcement Learning, Data Science</h3>
+        <ul>
+          <li><span><a href="https://github.com/FranciscoPark/SurAI" target="_blank">SurAI: Tennis Court Detection</a></span><span>YOLOv8과 PyTorch를 활용한 테니스 코트 및 공 검출 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/Style_Transfer_CNN.pdf" target="_blank">Style Transfer CNN</a></span><span>CNN 기반 신경망 예술 스타일 전이 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl" target="_blank">ML/DL Implementations</a></span><span>CNN, RNN, Seq2Seq, ViT, KNN 등을 직접 구현한 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/rl_mini_metro" target="_blank">RL Mini-Metro</a></span><span>Mini Metro 게임을 학습하는 Deep Q-Network Agent입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/lol_champs" target="_blank">League of Legends EDA</a></span><span>R과 ggplot2를 활용한 게임 챔피언 통계 탐색적 분석입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb" target="_blank">K-Means Clustering</a></span><span>scikit-learn을 활용한 IRIS 데이터셋 클러스터링입니다.</span></li>
+        </ul>
+      </div>
+      <div class="shelf__group">
+        <h3>사이드 프로젝트</h3>
+        <ul>
+          <li><span><a href="https://github.com/FranciscoPark/tilewise" target="_blank">Tilewise</a></span><span>직접 만든 2~6인용 브라우저 타일 러미 게임입니다. 혼자 컴퓨터 플레이어와 하거나, 내 컴퓨터에 작은 서버를 띄워 친구들과 온라인으로 할 수 있습니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span></span></li>
+          <li><span><a href="https://github.com/FranciscoPark/bok-reports" target="_blank">bok-reports</a></span><span>한국은행 조사연구 자료를 검색하고 PDF를 한 번에 하나씩 받는 Claude Code 스킬입니다(비공식). 한국은행과 무관합니다.<span class="meta" style="display:block">Python 표준 라이브러리, Claude Code 플러그인</span></span></li>
+          <li><span><a href="https://github.com/FranciscoPark/lolontology" target="_blank">Rift Draft</a></span><span>롤 밴픽 단계에서 쓰는 개인용 로컬 웹앱입니다. 내 챔피언 풀·숙련도·조합과 KR 솔로 랭크 골드 메타 통계(요청 기준)를 반영해 다음 픽 후보를 비교하고, 아이템 초안과 챔피언·아이템 관계 그래프를 보여 줍니다. <a href="https://franciscopark.github.io/lolontology/" target="_blank">웹 데모</a>. Riot Games의 보증을 받지 않았으며 OP.GG와 제휴 관계가 없습니다.<span class="meta" style="display:block">JavaScript (ES 모듈), Node.js, HTML/CSS, GitHub Pages</span></span></li>
+        </ul>
+      </div>
+      <p class="shelf__none" hidden>맞는 프로젝트가 없습니다.</p>
+    </div>
+  </div></section>
+
+  <section class="section container" id="timeline-ko">
+    <div class="split">
+      <div>
+        <h2>Timeline</h2>
+        <table class="timetable">
+          <tbody>
+            <tr><td><span class="mono">2017.03</span></td><td>학력</td><td><strong>연세대학교 입학</strong><span class="meta">응용통계학 전공, 경제학 부전공</span></td></tr>
+            <tr><td><span class="mono">2018.11 ~ 2020.06</span></td><td>군 복무</td><td><strong>대한민국 육군</strong><span class="meta">보병, 병장 전역</span></td></tr>
+            <tr><td><span class="mono">2022.03 ~ 2022.09</span></td><td>교육</td><td><strong>엔코아 아카데미</strong><span class="meta">IoT·Bigdata·AI 개발자 양성 과정 960시간 수료</span></td></tr>
+            <tr><td><span class="mono">2022.09 ~ 2023.03</span></td><td>국제 경험</td><td><strong>Purdue University</strong><span class="meta">미국 교환학생</span></td></tr>
+            <tr><td><span class="mono">2023.02</span></td><td>학력</td><td><strong>연세대학교 졸업</strong><span class="meta">응용통계학과 학사, 경제학 부전공</span></td></tr>
+            <tr><td><span class="mono">2023.09 ~ 2026.03</span></td><td>대학원</td><td><strong>서울대학교 데이터사이언스대학원</strong><span class="meta">데이터사이언스 석사, 5학기 과정</span></td></tr>
+            <tr><td><span class="mono">2024.09 ~ 2025.12</span></td><td>연구</td><td><strong>서울대학교 Thunder Lab, CHAMP</strong><span class="meta">한국어·영어 LLM 개발, 데이터 정제, SFT·DPO, 평가 및 추론 최적화</span></td></tr>
+            <tr><td><span class="tag tag--in">2026.01 ~ 현재</span></td><td>경력</td><td><strong>한화시스템 ICT</strong><span class="meta">AI Engineer, AI Agent, RAG, 데이터 파이프라인, 문서 파싱, Knowledge Layer</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>기술 스택</h2>
+        <ul class="toolkit">
+          <li><span>Python, PyTorch, Hugging Face</span></li>
+          <li><span>LLM, RAG, CoT, SFT, DPO, LoRA</span></li>
+          <li><span>Databricks, FastAPI, MongoDB</span></li>
+          <li><span>vLLM, DeepSpeed, Slurm, CUDA</span></li>
+          <li><span>Kubernetes, Docker, Git</span></li>
+          <li><span>통계 모델링, EDA, 강화학습</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <div class="container">
+      <p class="close__line">{{ d.sidebar.email }}</p>
+      <div class="close__links">
+        <a href="mailto:{{ d.sidebar.email }}">이메일</a>
+        <a href="https://github.com/{{ d.sidebar.github }}" target="_blank">github.com/{{ d.sidebar.github }}</a>
+        <a href="https://linkedin.com/in/{{ d.sidebar.linkedin }}" target="_blank">LinkedIn</a>
+      </div>
+      <p class="close__name">박종연</p>
+    </div>
+  </footer>
 </main>
 
 <script>
   (() => {
+    document.documentElement.classList.remove('no-js');
     const english = document.getElementById('content-en');
     const korean = document.getElementById('content-ko');
     const buttons = document.querySelectorAll('[data-language]');
+    const store = {
+      get: () => { try { return localStorage.getItem('profile-language'); } catch { return null; } },
+      set: (v) => { try { localStorage.setItem('profile-language', v); } catch {} },
+    };
     const setLanguage = (language) => {
       const isKorean = language === 'ko';
       english.hidden = isKorean;
       korean.hidden = !isKorean;
       document.documentElement.lang = isKorean ? 'ko' : 'en';
-      document.title = isKorean ? '박종연 — AI Engineer · LLM Researcher' : 'Jongyeon Park — AI Engineer · LLM Researcher';
+      document.title = isKorean ? '박종연, AI Engineer and LLM Researcher' : 'Jongyeon Park, AI Engineer and LLM Researcher';
       buttons.forEach((button) => button.classList.toggle('active', button.dataset.language === language));
-      localStorage.setItem('profile-language', language);
+      store.set(language);
     };
     buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
-    setLanguage(localStorage.getItem('profile-language') || 'en');
+    setLanguage(store.get() || 'en');
+
+    document.querySelectorAll('[data-filter]').forEach((input) => {
+      const shelf = document.getElementById(input.dataset.filter);
+      const none = shelf.querySelector('.shelf__none');
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        shelf.querySelectorAll('.shelf__group').forEach((group) => {
+          let inGroup = 0;
+          group.querySelectorAll('li').forEach((row) => {
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.hidden = !hit;
+            if (hit) inGroup += 1;
+          });
+          group.hidden = inGroup === 0;
+          shown += inGroup;
+        });
+        none.hidden = shown > 0;
+      });
+    });
   })();
 </script>
 

@@ -45,21 +45,6 @@
         </div>
       </div>
     </div>
-    <div class="hero__field">
-      <table class="index">
-        <caption>{{ d.publications.title | replace: "&", "and" }}</caption>
-        <tbody>
-          {% for paper in d.publications.papers %}
-          {% assign parts = paper.conference | split: " · " %}
-          <tr>
-            <td class="index__venue">{{ parts.first }}</td>
-            <td class="index__title"><a href="#paper-{{ forloop.index }}">{{ paper.title }}</a></td>
-            <td>{% if paper.conference contains "Published" %}<span class="tag tag--in">Published</span>{% elsif paper.conference contains "submission" %}<span class="tag tag--out">Submitted</span>{% else %}<span class="tag">arXiv</span>{% endif %}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
   </section>
 
   {% if cp %}
@@ -102,6 +87,11 @@
           <h3>{{ role[0] }}</h3>
           {% if role.size > 1 %}<p class="meta">{{ role | shift | join: ", " }}</p>{% endif %}
           <p>{{ exp.details | strip }}</p>
+          {% if exp.bullets %}
+          <ul class="points">
+            {% for b in exp.bullets %}<li><strong>{{ b.lead }}</strong> {{ b.text }}</li>{% endfor %}
+          </ul>
+          {% endif %}
         </div>
       </li>
       {% endfor %}
@@ -157,12 +147,12 @@
       <input id="filter-en" type="search" placeholder="RAG, YOLOv8, React" autocomplete="off" data-filter="shelf-en">
     </div>
     <div class="shelf" id="shelf-en">
-      {% assign cat_order = "AI Agents,Vision,Foundations,Reinforcement Learning,Data Science,Side projects" | split: "," %}
+      {% assign cat_order = "AI Agent,Vision,Data Science & EDA,Programming" | split: "," %}
       {% for cat in cat_order %}
         {% assign cat_projects = d.projects.assignments | where: "category", cat %}
         {% if cat_projects.size > 0 %}
         <div class="shelf__group">
-          <h3>{{ cat }}</h3>
+          <h3>{{ cat | escape }}</h3>
           <ul>
             {% for project in cat_projects %}
             <li>
@@ -237,18 +227,6 @@
         </div>
       </div>
     </div>
-    <div class="hero__field">
-      <table class="index">
-        <caption>논문 및 제출</caption>
-        <tbody>
-          <tr><td class="index__venue">EMNLP 2026 Findings</td><td class="index__title"><a href="#paper-ko-1">TRONTOR: To RoPE or Not to RoPE for Long-Context Modeling</a></td><td><span class="tag tag--in">출판</span></td></tr>
-          <tr><td class="index__venue">AACL-IJCNLP 2026 Main Conference</td><td class="index__title"><a href="#paper-ko-2">KBS: A Korean Benchmark Suite for Foundation Model Evaluation</a></td><td><span class="tag tag--in">출판</span></td></tr>
-          <tr><td class="index__venue">ACL ARR 2026 submission</td><td class="index__title"><a href="#paper-ko-3">Beyond Line-Level Filtering for the Pretraining Corpora of LLMs</a></td><td><span class="tag tag--out">제출</span></td></tr>
-          <tr><td class="index__venue">ACL ARR submission</td><td class="index__title"><a href="#paper-ko-4">Ko-MuSR: A Multistep Soft Reasoning Benchmark for LLMs Capable of Understanding Korean</a></td><td><span class="tag tag--out">제출</span></td></tr>
-          <tr><td class="index__venue">2026</td><td class="index__title"><a href="#paper-ko-5">Models Know Models Best: Evaluation via Model-Preferred Formats</a></td><td><span class="tag">arXiv</span></td></tr>
-        </tbody>
-      </table>
-    </div>
   </section>
 
   <section class="section section--tight container">
@@ -280,7 +258,12 @@
   <section class="section container">
     <div class="section__head"><h2>경력</h2></div>
     <ol class="rows rows--case">
-      <li><div><p class="meta">2026.01 ~ 현재</p><p class="meta">한화시스템 ICT</p></div><div><h3>AI Engineer</h3><p class="meta">AI Agent &amp; Data Pipeline</p><p>태양광 회사와 조선 회사의 AI 전환 과제를 수행하고 있습니다. API/RPA 수집, 중복 제거, LLM 필터링, DB 적재를 포함한 Databricks 파이프라인과 RAG·CoT 기반 보고서 Agent를 개발했습니다. PDF·PPTX·XLS·XLSX 문서 파싱 및 온톨로지 기반 Knowledge Layer도 설계하고 있습니다.</p></div></li>
+      <li><div><p class="meta">2026.01 ~ 현재</p><p class="meta">한화시스템 ICT</p></div><div><h3>AI Engineer</h3><p class="meta">AI Agent &amp; Data Pipeline</p><p>태양광·조선·에너지 기업의 AI 전환 과제에서 LLM 기반 AI Agent와 데이터 파이프라인을 개발하고 있습니다.</p>
+        <ul class="points">
+          <li><strong>태양광 기업 Market Intelligence Agent.</strong> 뉴스 API 크롤링 구현과 외주 RPA 수집 연동, Databricks 기반 중복 제거·LLM 필터링 파이프라인, DB 스키마·적재 설계, RAG·CoT 기반 시장분석 보고서·뉴스레터 자동 생성, 발송 로그 DB와 정기 실행 Job으로 전사 발송까지 연결했습니다.</li>
+          <li><strong>조선·에너지 기업 비정형 문서 파싱 모듈.</strong> PDF·PPTX·XLS·XLSX의 레이아웃·영역·표·그림을 구조화해 검색과 Agent가 활용할 수 있는 형태로 변환하며, 운영 단계에서 두 계열사 문서 수백 건을 처리하고 있습니다.</li>
+          <li><strong>온톨로지 플랫폼 Function Layer 설계.</strong> Python 함수를 등록·배포·실행하는 FaaS 구조입니다. Temporal(Go worker·Python runtime) 기반 Publish/Invoke workflow, Docker·Kubernetes 실행 환경과 가상환경 캐시로 실행 준비 비용 절감, 사내 PyPI·uv로 실행 환경 재현성 확보, PostgreSQL 기반 버전 관리·롤백을 설계하고 있습니다.</li>
+        </ul></div></li>
       <li><div><p class="meta">2024.09 ~ 2025.12</p><p class="meta">서울대학교 Thunder Lab</p></div><div><h3>AI/ML Researcher</h3><p class="meta">CHAMP Project</p><p>3TB 규모 웹 데이터 정제, 토크나이저 설계, 한국어 SFT 데이터 생성, DPO, 분산 추론 최적화, 한국어 평가 벤치마크 연구에 참여했습니다.</p></div></li>
       <li><div><p class="meta">2022.03 ~ 2022.09</p><p class="meta">엔코아 아카데미</p></div><div><h3>IoT·Bigdata·AI 개발자 양성 과정</h3><p>Python, 머신러닝, 빅데이터 처리, IoT, 자율주행 알고리즘을 학습한 960시간 교육 과정입니다.</p></div></li>
     </ol>
@@ -316,31 +299,36 @@
     </div>
     <div class="shelf" id="shelf-ko">
       <div class="shelf__group">
-        <h3>AI Agents</h3>
+        <h3>AI Agent</h3>
         <ul>
           <li><span>Market Intelligence Agent</span><span>웹 데이터 수집, Databricks 정제, Vector Search RAG, CoT 기반 시장 분석 보고서 생성 시스템입니다.</span></li>
           <li><span>Shipyard Process-Risk Knowledge Layer</span><span>조선소 공정·설비·자재·Digital Twin 데이터를 Agent가 활용하도록 온톨로지와 Knowledge Layer를 설계했습니다.</span></li>
           <li><span><a href="https://github.com/FranciscoPark/BKMS2" target="_blank">RAG with LangChain</a></span><span>PDF를 벡터 데이터베이스로 변환하고 질의응답하는 LangChain 파이프라인입니다.</span></li>
-          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra" target="_blank">KSPI NLP Competition</a></span><span>KoBigBird, KoELECTRA, KoBERT 앙상블을 활용한 한국어 산업 분류 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/bok-reports" target="_blank">bok-reports</a></span><span>한국은행 조사연구 자료를 검색하고 PDF를 한 번에 하나씩 받는 Claude Code 스킬입니다(비공식). 한국은행과 무관합니다.<span class="meta" style="display:block">Python 표준 라이브러리, Claude Code 플러그인</span></span></li>
         </ul>
       </div>
       <div class="shelf__group">
-        <h3>Vision, Foundations, Reinforcement Learning, Data Science</h3>
+        <h3>Vision</h3>
         <ul>
           <li><span><a href="https://github.com/FranciscoPark/SurAI" target="_blank">SurAI: Tennis Court Detection</a></span><span>YOLOv8과 PyTorch를 활용한 테니스 코트 및 공 검출 프로젝트입니다.</span></li>
           <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/Style_Transfer_CNN.pdf" target="_blank">Style Transfer CNN</a></span><span>CNN 기반 신경망 예술 스타일 전이 프로젝트입니다.</span></li>
-          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl" target="_blank">ML/DL Implementations</a></span><span>CNN, RNN, Seq2Seq, ViT, KNN 등을 직접 구현한 프로젝트입니다.</span></li>
-          <li><span><a href="https://github.com/FranciscoPark/rl_mini_metro" target="_blank">RL Mini-Metro</a></span><span>Mini Metro 게임을 학습하는 Deep Q-Network Agent입니다.</span></li>
-          <li><span><a href="https://github.com/FranciscoPark/lol_champs" target="_blank">League of Legends EDA</a></span><span>R과 ggplot2를 활용한 게임 챔피언 통계 탐색적 분석입니다.</span></li>
-          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb" target="_blank">K-Means Clustering</a></span><span>scikit-learn을 활용한 IRIS 데이터셋 클러스터링입니다.</span></li>
         </ul>
       </div>
       <div class="shelf__group">
-        <h3>사이드 프로젝트</h3>
+        <h3>Data Science &amp; EDA</h3>
+        <ul>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra" target="_blank">KSPI NLP Competition</a></span><span>KoBigBird, KoELECTRA, KoBERT 앙상블을 활용한 한국어 산업 분류 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl" target="_blank">ML/DL Implementations</a></span><span>CNN, RNN, Seq2Seq, ViT, KNN 등을 직접 구현한 프로젝트입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/rl_mini_metro" target="_blank">RL Mini-Metro</a></span><span>Mini Metro 게임 빌드를 정적 분석해 만든 헤드리스 시뮬레이터(5개 도시, 40가지 행동)와 강화학습 기준선입니다. 모방학습 후 PPO, SimBa 네트워크, 미래를 샘플링해 미리 보는 탐색을 다룹니다.<span class="meta" style="display:block">Python, PyTorch, Gymnasium</span></span></li>
+          <li><span><a href="https://github.com/FranciscoPark/lol_champs" target="_blank">League of Legends EDA</a></span><span>R과 ggplot2를 활용한 게임 챔피언 통계 탐색적 분석입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb" target="_blank">K-Means Clustering</a></span><span>scikit-learn을 활용한 IRIS 데이터셋 클러스터링입니다.</span></li>
+          <li><span><a href="https://github.com/FranciscoPark/lolontology" target="_blank">Rift Draft</a></span><span>롤 밴픽 단계에서 쓰는 개인용 로컬 웹앱입니다. 내 챔피언 풀·숙련도·조합과 KR 솔로 랭크 골드 메타 통계(요청 기준)를 반영해 다음 픽 후보를 비교하고, 아이템 초안과 챔피언·아이템 관계 그래프를 보여 줍니다. <a href="https://franciscopark.github.io/lolontology/" target="_blank">웹 데모</a>. Riot Games의 보증을 받지 않았으며 OP.GG와 제휴 관계가 없습니다.<span class="meta" style="display:block">JavaScript (ES 모듈), Node.js, HTML/CSS, GitHub Pages</span></span></li>
+        </ul>
+      </div>
+      <div class="shelf__group">
+        <h3>Programming</h3>
         <ul>
           <li><span><a href="https://github.com/FranciscoPark/tilewise" target="_blank">Tilewise</a></span><span>직접 만든 2~6인용 브라우저 타일 러미 게임입니다. 혼자 컴퓨터 플레이어와 하거나, 내 컴퓨터에 작은 서버를 띄워 친구들과 온라인으로 할 수 있습니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span></span></li>
-          <li><span><a href="https://github.com/FranciscoPark/bok-reports" target="_blank">bok-reports</a></span><span>한국은행 조사연구 자료를 검색하고 PDF를 한 번에 하나씩 받는 Claude Code 스킬입니다(비공식). 한국은행과 무관합니다.<span class="meta" style="display:block">Python 표준 라이브러리, Claude Code 플러그인</span></span></li>
-          <li><span><a href="https://github.com/FranciscoPark/lolontology" target="_blank">Rift Draft</a></span><span>롤 밴픽 단계에서 쓰는 개인용 로컬 웹앱입니다. 내 챔피언 풀·숙련도·조합과 KR 솔로 랭크 골드 메타 통계(요청 기준)를 반영해 다음 픽 후보를 비교하고, 아이템 초안과 챔피언·아이템 관계 그래프를 보여 줍니다. <a href="https://franciscopark.github.io/lolontology/" target="_blank">웹 데모</a>. Riot Games의 보증을 받지 않았으며 OP.GG와 제휴 관계가 없습니다.<span class="meta" style="display:block">JavaScript (ES 모듈), Node.js, HTML/CSS, GitHub Pages</span></span></li>
         </ul>
       </div>
       <p class="shelf__none" hidden>맞는 프로젝트가 없습니다.</p>

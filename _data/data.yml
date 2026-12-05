@@ -71,7 +71,14 @@ experiences:
       time: Jan 2026 – Present
       company: Hanwha Systems ICT · Seoul, Korea
       details: |
-        Building production AI transformation systems for a solar energy company and a shipbuilding company. Designed Databricks-based pipelines for API/RPA collection, deduplication, LLM filtering, and database loading; developed RAG + CoT report agents and newsletter delivery jobs; and built canonical-block parsers for PDF, PPTX, XLS, and XLSX documents. Also designing ontology and knowledge-layer components that help agents reason over shipyard process-risk and digital-twin data.
+        Developing LLM-based AI agents and data pipelines for AI transformation projects at solar, shipbuilding, and energy companies.
+      bullets:
+        - lead: Market intelligence agent for a solar energy company.
+          text: Implemented news API crawling and connected it with outsourced RPA collection, built a Databricks pipeline for deduplication and LLM filtering, and designed the database schema and loading. Market-analysis reports and newsletters are generated with RAG and chain-of-thought prompting, then sent company-wide through a delivery-log database and scheduled jobs.
+        - lead: Unstructured document parsing for shipbuilding and energy companies.
+          text: Structures the layout, regions, tables, and figures of PDF, PPTX, XLS, and XLSX files into a form that search and agents can use. In production, the module is processing several hundred documents from two affiliates.
+        - lead: Function layer for an ontology platform.
+          text: Designing a FaaS layer that registers, deploys, and runs Python functions. Publish and Invoke workflows run on Temporal with Go workers and a Python runtime; execution runs on Docker and Kubernetes, with a virtual-environment cache to cut setup cost; an internal PyPI and uv keep environments reproducible; and PostgreSQL holds versions for rollback.
 
     - role: AI/ML Researcher · CHAMP Project
       time: Sep 2024 – Dec 2025
@@ -145,19 +152,19 @@ projects:
     - title: Market Intelligence Agent
       link: "#"
       tagline: Production report-generation system combining web collection, Databricks data refinement, Vector Search RAG, and CoT-based analysis.
-      category: AI Agents
+      category: AI Agent
     - title: Shipyard Process-Risk Knowledge Layer
       link: "#"
       tagline: Ontology and knowledge-layer design for connecting shipyard process, equipment, materials, and digital-twin data to natural-language agent workflows.
-      category: AI Agents
+      category: AI Agent
     - title: RAG with LangChain
       link: "https://github.com/FranciscoPark/BKMS2"
       tagline: PDF-to-vector-database question answering pipeline built with LangChain.
-      category: AI Agents
+      category: AI Agent
     - title: KSPI NLP Competition
       link: "https://github.com/FranciscoPark/DS_Portfolio/tree/main/industrial_classifcation_kostra"
       tagline: Korean industrial classification using KoBigBird, KoELECTRA, and KoBERT with ensemble inference.
-      category: AI Agents
+      category: Data Science & EDA
     - title: SurAI — Tennis Court Detection
       link: "https://github.com/FranciscoPark/SurAI"
       tagline: Amateur tennis court and ball detection using YOLOv8 and PyTorch.
@@ -169,34 +176,35 @@ projects:
     - title: ML/DL Implementations
       link: "https://github.com/FranciscoPark/DS_Portfolio/tree/main/mldl"
       tagline: From-scratch implementations of CNN, RNN, Seq2Seq, ViT, KNN, and related models.
-      category: Foundations
+      category: Data Science & EDA
     - title: RL Mini-Metro
       link: "https://github.com/FranciscoPark/rl_mini_metro"
-      tagline: Deep Q-Network agent trained to play Mini Metro.
-      category: Reinforcement Learning
+      tagline: "Headless simulator built by statically analyzing the Mini Metro game build (5 cities, 40 actions), with reinforcement-learning baselines: imitation learning followed by PPO, SimBa networks, and look-ahead search over sampled futures."
+      stack: Python · PyTorch · Gymnasium
+      category: Data Science & EDA
     - title: League of Legends EDA
       link: "https://github.com/FranciscoPark/lol_champs"
       tagline: Exploratory data analysis and visualization of League of Legends champion statistics using R and ggplot2.
-      category: Data Science
+      category: Data Science & EDA
     - title: K-Means Clustering
       link: "https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb"
       tagline: K-means clustering on the IRIS dataset using scikit-learn.
-      category: Data Science
+      category: Data Science & EDA
     - title: Tilewise
       link: "https://github.com/FranciscoPark/tilewise"
       tagline: Original tile-rummy game for 2–6 players in the browser. Play solo against computer players, or host an online room for friends from your own machine.
       stack: TypeScript · React · Node.js · WebSocket · Vite
-      category: Side projects
+      category: Programming
     - title: bok-reports
       link: "https://github.com/FranciscoPark/bok-reports"
       tagline: Unofficial Claude Code skill that searches Bank of Korea 조사연구 publications and downloads one PDF at a time. Not affiliated with the Bank of Korea.
       stack: Python (standard library) · Claude Code plugin
-      category: Side projects
+      category: AI Agent
     - title: Rift Draft
       link: "https://github.com/FranciscoPark/lolontology"
       tagline: 'Personal local web app for League of Legends champion select. Compares next-pick candidates using your champion pool, self-rated proficiency, team composition, and KR solo-queue Gold meta stats (as requested), and shows item build drafts and a champion–item relation graph. <a href="https://franciscopark.github.io/lolontology/" target="_blank">Web demo</a>. Not endorsed by Riot Games; not affiliated with OP.GG.'
       stack: JavaScript (ES modules) · Node.js · HTML/CSS · GitHub Pages
-      category: Side projects
+      category: Data Science & EDA
 
 skills:
   title: Technical toolkit

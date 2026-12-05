@@ -1,5 +1,5 @@
 /* Hallmark · shape: Index-First · genre: editorial · theme: Ink (by request) · redesign: full
- * hero: Ledge · nav: floating pill · footer: statement · imagery: none · signature: the papers as a ruled index with state pills, teal for published · ink: paper
+ * hero: Index (the head on top, the papers index under it, by the owner's request) · nav: floating pill · footer: statement · imagery: none · signature: the papers as a ruled index with state pills, teal for published · ink: paper
  * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · job: hire · draw: 47484f · tone: technical, austere · audience: research labs and hiring teams in AI · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a CV has no argument of its own; let the papers' published or submitted state carry the page instead of adjectives */
 /* Hallmark · finish-review: subagent · fix · 6 findings · 5 resolved 1 declined (hero field height kept, Ledge allows it) · gap: none · hero-review: not run, page built in one pass */
@@ -17,7 +17,6 @@
   --font-display: "Epilogue", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
   --nav-h: 56px;
-  --hero-field: 1fr;
 }
 
 body { color: var(--color-ink-2); }
@@ -76,23 +75,23 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 .meta { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.45; }
 .mono { font-family: var(--font-outlier); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 
-/* hero: Ledge */
+/* hero: the head on top, the papers index under it */
 .hero {
   min-height: calc(100svh - var(--nav-h) - var(--space-md));
-  display: grid; grid-template-rows: var(--hero-field) auto; gap: var(--space-xl);
-  padding-block: var(--space-xl) var(--space-2xl);
+  display: grid; grid-template-rows: auto auto; align-content: center; gap: var(--space-3xl);
+  padding-block: var(--space-2xl) var(--space-2xl);
 }
-.hero__field { align-self: end; }
+.hero__field { align-self: start; }
 .index { width: 100%; border-collapse: collapse; }
 .index caption { text-align: left; padding-bottom: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); caption-side: top; }
 .index tbody { border-top: var(--rule-hair) solid var(--color-ink); }
 .index tr { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.index td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; vertical-align: baseline; }
+.index td { padding: var(--space-md) var(--space-md) var(--space-md) 0; vertical-align: baseline; }
 .index td:last-child { padding-right: 0; text-align: right; }
 .index__venue { width: 24%; font-size: var(--text-sm); color: var(--color-muted); }
-.index__title a { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+.index__title a { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
 .index__title a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-.hero__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+.hero__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
 .hero h1 { font-size: clamp(3rem, 6vw + 1rem, 6.5rem); line-height: 1.0; max-width: none; }
 .hero__aside { display: grid; gap: var(--space-lg); justify-items: start; padding-bottom: var(--space-xs); }
 .hero__aside .lead { color: var(--color-ink); }
@@ -179,7 +178,7 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 
 @media (max-width: 60rem) {
   .hero { min-height: 0; grid-template-rows: auto; }
-  .hero__head { order: -1; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .hero__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .index__venue { display: none; }
   .section__head, .profile, .rows > li, .papers > li, .shelf li, .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .papers .state { text-align: left; }

@@ -182,6 +182,16 @@ projects:
       link: "https://github.com/FranciscoPark/DS_Portfolio/blob/main/K_Means.ipynb"
       tagline: K-means clustering on the IRIS dataset using scikit-learn.
       category: Data Science
+    - title: Tilewise
+      link: "https://github.com/FranciscoPark/tilewise"
+      tagline: Original tile-rummy game for 2–6 players in the browser. Play solo against computer players, or host an online room for friends from your own machine.
+      stack: TypeScript · React · Node.js · WebSocket · Vite
+      category: Side projects
+    - title: bok-reports
+      link: "https://github.com/FranciscoPark/bok-reports"
+      tagline: Unofficial Claude Code skill that searches Bank of Korea 조사연구 publications and downloads one PDF at a time. Not affiliated with the Bank of Korea.
+      stack: Python (standard library) · Claude Code plugin
+      category: Side projects
 
 skills:
   title: Technical toolkit

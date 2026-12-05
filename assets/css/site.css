@@ -1,11 +1,11 @@
 /* Hallmark · shape: Index-First · genre: editorial · theme: Ink (by request) · redesign: full
- * hero: Index (the head on top, the papers index under it, by the owner's request) · nav: floating pill · footer: statement · imagery: none · signature: the papers as a ruled index with state pills, teal for published · ink: paper
+ * hero: Head (name, lead and actions; the duplicate papers index was removed at the owner's request, the papers section below keeps it) · nav: floating pill · footer: statement · imagery: none · signature: the papers as a ruled list with state pills, teal for published · ink: paper
  * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · job: hire · draw: 47484f · tone: technical, austere · audience: research labs and hiring teams in AI · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a CV has no argument of its own; let the papers' published or submitted state carry the page instead of adjectives */
 /* Hallmark · finish-review: subagent · fix · 6 findings · 5 resolved 1 declined (hero field height kept, Ledge allows it) · gap: none · hero-review: not run, page built in one pass */
 /* Hallmark · waive 22 · ink and greys at zero chroma · a notice printed in plain black, the theme's own hueless ink beside one teal */
 /* Hallmark · dropped the Font Awesome stylesheet and its three contact icons · the contact links now read as words in the pill and the close */
-/* Hallmark · waive 49b · paper titles in the hero index and the projects list are the papers' and repos' own names · a title is a fact and cannot be shortened, so it wraps on phones */
+/* Hallmark · waive 49b · paper titles in the papers section and the projects list are the papers' and repos' own names · a title is a fact and cannot be shortened, so it wraps on phones */
 /* Hallmark · answered F4 · the dark EN/KR segment is a toggle showing the current language, not a second primary button */
 /* Hallmark · reworded the timeline, education and project h4 heads to cells and row names in ruled lists · every name and date stays on the page, set as table rows */
 /* Hallmark · dropped the sidebar "Contact" heading · the email, GitHub and LinkedIn links now sit in the pill, the hero actions and the closing footer */
@@ -75,22 +75,8 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 .meta { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.45; }
 .mono { font-family: var(--font-outlier); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 
-/* hero: the head on top, the papers index under it */
-.hero {
-  min-height: calc(100svh - var(--nav-h) - var(--space-md));
-  display: grid; grid-template-rows: auto auto; align-content: center; gap: var(--space-3xl);
-  padding-block: var(--space-2xl) var(--space-2xl);
-}
-.hero__field { align-self: start; }
-.index { width: 100%; border-collapse: collapse; }
-.index caption { text-align: left; padding-bottom: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); caption-side: top; }
-.index tbody { border-top: var(--rule-hair) solid var(--color-ink); }
-.index tr { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.index td { padding: var(--space-md) var(--space-md) var(--space-md) 0; vertical-align: baseline; }
-.index td:last-child { padding-right: 0; text-align: right; }
-.index__venue { width: 24%; font-size: var(--text-sm); color: var(--color-muted); }
-.index__title a { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
-.index__title a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+/* hero: the head alone, the profile statement follows in the first screen; the papers live in their own section */
+.hero { padding-block: var(--space-3xl) var(--space-xl); }
 .hero__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
 .hero h1 { font-size: clamp(3rem, 6vw + 1rem, 6.5rem); line-height: 1.0; max-width: none; }
 .hero__aside { display: grid; gap: var(--space-lg); justify-items: start; padding-bottom: var(--space-xs); }
@@ -117,6 +103,9 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 .rows p:not(.meta) { max-width: 68ch; }
 .rows .meta + .meta { margin-top: var(--space-2xs); }
 .rows h3 + .meta { margin-bottom: var(--space-sm); }
+.points { list-style: none; margin: var(--space-md) 0 0; padding: 0; max-width: 68ch; }
+.points li { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.points strong { font-weight: 600; color: var(--color-ink); }
 
 .band { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); margin-top: var(--section-gap); padding-block: var(--section-gap-s); }
 .band + .section, .band + .close { margin-top: 0; }
@@ -177,9 +166,7 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 .close__name { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-rule); }
 
 @media (max-width: 60rem) {
-  .hero { min-height: 0; grid-template-rows: auto; }
   .hero__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
-  .index__venue { display: none; }
   .section__head, .profile, .rows > li, .papers > li, .shelf li, .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
   .papers .state { text-align: left; }
   .facts, .trio { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }

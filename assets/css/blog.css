@@ -47,14 +47,20 @@
 .post__body .katex-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-xs); -webkit-overflow-scrolling: touch; }
 .post__body .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }
 
-/* diagrams: scaled to the column on desktop (click opens the SVG full size); on narrow screens they keep a readable width and scroll sideways inside their own box */
-.post__body figure.diagram { margin-block: var(--space-lg); }
-.diagram__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: #fff; }
-.diagram__scroll + .diagram__scroll { margin-top: var(--space-md); }
-.diagram__scroll a { display: block; }
-.post__body .diagram__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: #fff; }
+/* wide figures (class "figure-wide"): break out of the text column to the full content width, captions stay on the text column.
+   Click opens the file full size; on narrow screens the image keeps a readable width and scrolls sideways in its own box. */
+.post { container-type: inline-size; }
+.post__body figure.figure-wide { margin-block: var(--space-lg); width: 100cqw; margin-left: calc(-1 * ((100cqw - var(--gap-columns)) / 3 + var(--gap-columns))); }
+.post__body figure.figure-wide figcaption { max-width: 70ch; margin-left: calc((100cqw - var(--gap-columns)) / 3 + var(--gap-columns)); }
+.figure-wide__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: #fff; }
+.figure-wide__scroll a { display: block; }
+.post__body .figure-wide__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: #fff; }
+.post__body .figure-wide__label { margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
+.post__body .figure-wide__label:first-child { margin-top: 0; }
 @media (max-width: 60rem) {
-  .post__body .diagram__scroll img { width: 960px; max-width: none; }
+  .post__body figure.figure-wide { margin-left: 0; }
+  .post__body figure.figure-wide figcaption { margin-left: 0; }
+  .post__body .figure-wide__scroll img { width: 960px; max-width: none; }
 }
 
 /* code */

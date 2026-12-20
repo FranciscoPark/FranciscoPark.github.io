@@ -36,8 +36,8 @@ RAG, 위키, 그래프를 비교하겠다면 시스템 세 개면 될 것 같다
 
 여기에 다섯 번째로 위키에서 뽑아 만든 온톨로지 그래프(graph)를 붙였다. 온톨로지 그래프는 "보고서", "지표", "전망치" 같은 개념의 종류와 그 사이 관계를 정해 두고, 문서 내용을 그 틀에 맞춰 노드와 엣지로 저장한다.
 
-<figure class="diagram">
-<div class="diagram__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/overview.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/overview.svg" alt="다섯 시스템 구성도"></a></div>
+<figure class="figure-wide">
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/overview.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/overview.svg" alt="다섯 시스템 구성도"></a></div>
 <figcaption>다섯 시스템 구성도</figcaption>
 </figure>
 
@@ -140,8 +140,8 @@ RAG 두 개와 원문 에이전트는 같은 원문 텍스트를 쓴다(`bench/c
 
 **선택 이유.** 기준선이 필요했다. 대부분의 사내 RAG가 이 정도 구성이다. 이 기준선이 얼마나 하는지 알아야 나머지가 얼마나 나은지 말할 수 있다.
 
-<figure class="diagram">
-<div class="diagram__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/rag.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/rag.svg" alt="rag 구조 도표"></a></div>
+<figure class="figure-wide">
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/rag.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/rag.svg" alt="rag 구조 도표"></a></div>
 <figcaption>BM25와 임베딩 검색 결과를 RRF로 합쳐 상위 8청크를 넘긴다</figcaption>
 </figure>
 
@@ -179,8 +179,8 @@ class _model_lock:
 
 **선택 이유.** "이 보고서", "해당 분기", "금년" 같은 말이 들어간 청크는 떼어 놓으면 어느 시점 이야기인지 알 수 없다. 구조를 하나도 추가하지 않고 검색 품질만 끌어올리면 어디까지 가는지 보고 싶었다.
 
-<figure class="diagram">
-<div class="diagram__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/crag.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/crag.svg" alt="crag 구조 도표"></a></div>
+<figure class="figure-wide">
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/crag.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/crag.svg" alt="crag 구조 도표"></a></div>
 <figcaption>오프라인에서 청크마다 맥락 문장을 붙여 색인하고, 질의 때는 후보 40개를 cross-encoder로 다시 순위 매긴다</figcaption>
 </figure>
 
@@ -219,8 +219,11 @@ p127:2 | 2023년 3월 보고서의 2023년 1월 금통위 의견 부분. 금융�
 
 **선택 이유.** LLM 위키는 보고서를 ingest할 때마다 LLM이 보고서 요약(`sources/`), 지표별 시계열(`indicators/`), 주제별 판단 변화(`topics/`), 개념(`concepts/`) 페이지를 미리 써 두는 방식이다. 이 "미리 정리"가 정말 쓸모 있는지 알려면, 정리되지 않은 원문을 똑같은 방식으로 탐색하는 상대가 필요하다.
 
-<figure class="diagram">
-<div class="diagram__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/wiki_agent.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/wiki_agent.svg" alt="wiki_agent 구조 도표"></a><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/raw_agent.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/raw_agent.svg" alt="raw_agent 구조 도표"></a></div>
+<figure class="figure-wide">
+<p class="figure-wide__label">wiki_agent</p>
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/wiki_agent.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/wiki_agent.svg" alt="wiki_agent 구조 도표"></a></div>
+<p class="figure-wide__label">raw_agent</p>
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/raw_agent.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/raw_agent.svg" alt="raw_agent 구조 도표"></a></div>
 <figcaption>sonnet이 JSON으로 도구를 요청하고 코드가 정해진 폴더 안에서만 실행한다. 최대 12회. 두 에이전트는 루프·모델·한도·프롬프트가 같고 볼 수 있는 폴더만 다르다</figcaption>
 </figure>
 
@@ -257,8 +260,8 @@ scratch = Path(tempfile.mkdtemp(prefix="bok-agent-"))
 
 **선택 이유.** “2025년 성장률 전망이 보고서마다 어떻게 바뀌었나”는 애초에 구조화된 질문이다. 지표, 대상 기간, 발표 보고서, 값이 정해져 있고, 앞뒤 전망을 이으면 답이다. 이걸 매번 LLM이 텍스트를 읽어 재구성하지 말고 질의 한 번으로 꺼낼 수 있을까?
 
-<figure class="diagram">
-<div class="diagram__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/graph.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/graph.svg" alt="graph 구조 도표"></a></div>
+<figure class="figure-wide">
+<div class="figure-wide__scroll"><a href="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/graph.svg" target="_blank" rel="noopener"><img src="/assets/blog/2026-12-20-rag-wiki-graph-agent-comparison/graph.svg" alt="graph 구조 도표"></a></div>
 <figcaption>wiki/의 claims 블록을 파싱해 그래프를 만들고, 질의 때는 엔티티 링킹 → haiku 계획기 → 고정 질의 실행 순서로 간다</figcaption>
 </figure>
 

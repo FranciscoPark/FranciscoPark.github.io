@@ -202,7 +202,7 @@ projects:
       category: Programming
     - title: boredgame
       link: "https://github.com/FranciscoPark/boredgame"
-      tagline: Self-hosted bundle of seven browser board games, including Avalon, Skull, and 6 nimmt!, with server-side rules engines, shared rooms, and computer players.
+      tagline: "Collab: self-hosted bundle of seven browser board games, including Avalon, Skull, and 6 nimmt!, with server-side rules engines, shared rooms, and computer players."
       stack: TypeScript · React · Node.js · WebSocket · Vite
       category: Programming
     - title: bok-reports

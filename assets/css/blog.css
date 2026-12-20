@@ -25,6 +25,8 @@
 .post__body { grid-column: 2; min-width: 0; max-width: 70ch; font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); }
 .post__body > * + * { margin-top: var(--space-md); }
 .post__body p { max-width: none; }
+.post__body { word-break: keep-all; overflow-wrap: break-word; }
+.post__body pre, .post__body pre code { word-break: normal; overflow-wrap: normal; }
 .post__body h2 { font-size: var(--text-2xl); max-width: none; margin-top: var(--space-2xl); letter-spacing: -0.02em; line-height: 1.2; }
 .post__body h3 { font-size: var(--text-xl); max-width: none; margin-top: var(--space-xl); letter-spacing: -0.01em; }
 .post__body h4 { margin: var(--space-lg) 0 0; font-size: var(--text-md); color: var(--color-ink); }
@@ -39,11 +41,27 @@
 .post__body figure { margin-inline: 0; }
 .post__body figcaption, .post__body img + em { display: block; font-style: normal; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 .post__body table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
-.post__body th, .post__body td { padding: var(--space-xs) var(--space-md) var(--space-xs) 0; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.post__body th, .post__body td { vertical-align: top; padding: var(--space-xs) var(--space-md) var(--space-xs) 0; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .post__body thead th { border-bottom-color: var(--color-ink); color: var(--color-ink); }
 /* long display math scrolls inside its own box; the page never scrolls sideways */
 .post__body .katex-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-xs); -webkit-overflow-scrolling: touch; }
 .post__body .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }
+
+/* wide figures (class "figure-wide"): break out of the text column to the full content width, captions stay on the text column.
+   Click opens the file full size; on narrow screens the image keeps a readable width and scrolls sideways in its own box. */
+.post { container-type: inline-size; }
+.post__body figure.figure-wide { margin-block: var(--space-lg); width: 100cqw; margin-left: calc(-1 * ((100cqw - var(--gap-columns)) / 3 + var(--gap-columns))); }
+.post__body figure.figure-wide figcaption { max-width: 70ch; margin-left: calc((100cqw - var(--gap-columns)) / 3 + var(--gap-columns)); }
+.figure-wide__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: #fff; }
+.figure-wide__scroll a { display: block; }
+.post__body .figure-wide__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: #fff; }
+.post__body .figure-wide__label { margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
+.post__body .figure-wide__label:first-child { margin-top: 0; }
+@media (max-width: 60rem) {
+  .post__body figure.figure-wide { margin-left: 0; }
+  .post__body figure.figure-wide figcaption { margin-left: 0; }
+  .post__body .figure-wide__scroll img { width: 960px; max-width: none; }
+}
 
 /* code */
 .post__body code { font-family: var(--font-outlier); font-size: 0.875em; }
@@ -70,6 +88,8 @@
 }
 @media (max-width: 40rem) {
   .post__body { font-size: var(--text-md); }
+  .post__body th, .post__body td { min-width: 8.5rem; }
+  .post__body th:first-child, .post__body td:first-child { min-width: 7rem; }
   .post__body pre { padding: var(--space-sm) var(--space-md); margin-inline: calc(var(--gutter) * -1); border-radius: 0; border-inline: 0; }
 }
 

@@ -26,3 +26,15 @@ The post is published at `/blog/slug/` and appears in the Korean list. A post wi
 **Categories (tags):** list them in the Korean file's front matter, several allowed, written exactly as they should appear (they are not translated): `tags: [Agent, RL, LLM]`. The list page shows a row of category chips (All plus every category in use, with post counts) that filters the list; a filter can be linked as `/blog/?tag=RL`. In EN mode the chips count only posts that have an English version. Clicking a tag on a post or a list row opens the filtered list.
 
 **Images:** put them in `assets/blog/YYYY-MM-DD-slug/` and link them as `![alt](/assets/blog/YYYY-MM-DD-slug/figure.png)`. A line of `*italic text*` right under an image is shown as its caption.
+
+**Wide figures (diagrams):** an image that needs more than the text column (large diagrams, wide charts) is written as raw HTML with the `figure-wide` class, put in the post body between paragraphs:
+
+```html
+<figure class="figure-wide">
+<p class="figure-wide__label">optional label</p>
+<div class="figure-wide__scroll"><a href="/assets/blog/YYYY-MM-DD-slug/x.svg" target="_blank" rel="noopener"><img src="/assets/blog/YYYY-MM-DD-slug/x.svg" alt="description"></a></div>
+<figcaption>Caption text</figcaption>
+</figure>
+```
+
+On desktop it spans the full content width (the same as the header rule) while the caption stays on the text column; clicking opens the file full size. On narrow screens the image keeps a readable width and scrolls sideways inside its own box. Several `figure-wide__scroll` blocks (each with its own `figure-wide__label`) can be stacked in one figure. Plain `![alt](...)` images stay at column width.

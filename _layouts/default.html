@@ -157,7 +157,7 @@
             {% for project in cat_projects %}
             <li>
               <span>{% if project.link and project.link != "#" %}<a href="{{ project.link }}" target="_blank">{{ project.title | replace: " — ", ": " }}</a>{% else %}{{ project.title | replace: " — ", ": " }}{% endif %}</span>
-              <span>{{ project.tagline | replace: "2–6", "2 to 6" | replace: "–", "-" }}{% if project.stack %}<span class="meta" style="display:block">{{ project.stack | replace: " · ", ", " }}</span>{% endif %}</span>
+              <span>{{ project.tagline | replace: "2–6", "2 to 6" | replace: "–", "-" }}{% if project.stack %}<span class="meta" style="display:block">{{ project.stack | replace: " · ", ", " }}</span>{% endif %}{% if project.collaborators %}<span class="meta" style="display:block">Collaborators: {% for c in project.collaborators %}<a href="https://github.com/{{ c }}" target="_blank">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}</span>
             </li>
             {% endfor %}
           </ul>
@@ -330,7 +330,7 @@
         <ul>
           <li><span><a href="https://github.com/FranciscoPark/tilewise" target="_blank">Tilewise</a></span><span>직접 만든 2~6인용 브라우저 타일 러미 게임입니다. 혼자 컴퓨터 플레이어와 하거나, 내 컴퓨터에 작은 서버를 띄워 친구들과 온라인으로 할 수 있습니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span></span></li>
           <li><span><a href="https://github.com/FranciscoPark/ToT" target="_blank">ToT</a></span><span>친구 2~6명이 방 코드로 모여 겨루는 브라우저 낙하 블록 퍼즐 대전 게임입니다. 줄을 지우면 상대에게 방해 줄을 보내고, 빈자리는 봇으로 채울 수 있습니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span></span></li>
-          <li><span><a href="https://github.com/FranciscoPark/boredgame" target="_blank">boredgame</a></span><span>협업: 아발론, 스컬, 6 nimmt! 등 보드게임 7종을 서버 측 규칙 엔진, 공용 방, 컴퓨터 플레이어와 함께 직접 호스팅하는 브라우저 보드게임 모음입니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span></span></li>
+          <li><span><a href="https://github.com/FranciscoPark/boredgame" target="_blank">boredgame</a></span><span>아발론, 스컬, 6 nimmt! 등 보드게임 7종을 서버 측 규칙 엔진, 공용 방, 컴퓨터 플레이어와 함께 직접 호스팅하는 브라우저 보드게임 모음입니다.<span class="meta" style="display:block">TypeScript, React, Node.js, WebSocket, Vite</span><span class="meta" style="display:block">협업자: <a href="https://github.com/jinjukang67" target="_blank">jinjukang67</a></span></span></li>
         </ul>
       </div>
       <p class="shelf__none" hidden>맞는 프로젝트가 없습니다.</p>

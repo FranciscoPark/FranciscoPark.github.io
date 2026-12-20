@@ -1,5 +1,5 @@
 /* Hallmark · redesign: polish (post layout only) · built: the project · theme: Ink, kept from site.css · genre: editorial · v2.0.0 */
-/* Hallmark · critique: the post read as two layouts, a 680px column pushed right of a full-width figure; now one centred axis, figures break out evenly, captions sit on the figure's edge · weakest: diagrams on phones still need a sideways swipe */
+/* Hallmark · critique: the post read as two layouts, a 680px column pushed right of a full-width figure; now one 1120px column for text, code, tables, figures and captions alike · weakest: diagrams on phones still need a sideways swipe */
 
 :root {
   --color-figure: var(--color-paper);
@@ -18,19 +18,16 @@
 .post-list + .post-list__empty { margin-top: calc(var(--rule-hair) * -1); }
 .post__tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-sm); }
 
-/* post: one centred axis. Text, headings, tables and code share a reading column;
- * wide figures break out of it by the same amount on both sides, to the container,
- * and their captions start at the figure's own left edge. */
-.post {
-  --measure: 44rem;
-  display: grid; grid-template-columns: [wide-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [wide-end];
-  padding-top: var(--space-3xl);
-}
-.post__head, .post__body, .post__back--end { grid-column: wide; display: grid; grid-template-columns: subgrid; }
-.post__head > *, .post__body > *, .post__back--end > * { grid-column: text; min-width: 0; }
+/* post: one centred column, one width for everything. Title block, text, tables, code,
+ * figures and captions all share the same left and right edges at every viewport;
+ * the width is set so the diagrams stay legible without breaking out. */
+.post { --measure: 70rem; padding-top: var(--space-3xl); }
+.post__head, .post__body, .post__back--end { width: 100%; max-width: var(--measure); margin-inline: auto; }
+.post__head, .post__body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.post__head > *, .post__body > * { min-width: 0; }
 
 .post__head { row-gap: var(--space-md); margin-bottom: var(--space-2xl); }
-.post__head::after { content: ""; grid-column: text; height: 0; margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.post__head::after { content: ""; height: 0; margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
 .post__head h1 { font-size: clamp(2rem, 2vw + 1.25rem, 3rem); line-height: 1.15; max-width: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
 .post__meta .venue { color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); }
@@ -38,10 +35,9 @@
 .post__back { font-size: var(--text-sm); }
 .post__back a { text-decoration: none; }
 .post__back a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-.post__back--end { margin-top: var(--space-2xl); }
-.post__back--end > a { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.post__back--end { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 
-.post__body { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); }
+.post__body { font-size: 1.25rem; line-height: 1.85; color: var(--color-ink-2); }
 .post__body > * + * { margin-top: var(--space-md); }
 .post__body p { max-width: none; }
 .post__body { word-break: keep-all; overflow-wrap: break-word; }
@@ -60,7 +56,7 @@
 .post__body hr { border: 0; border-top: var(--rule-hair) solid var(--color-rule); margin-block: var(--space-xl); }
 .post__body img { border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
 .post__body figure { margin-inline: 0; }
-.post__body figcaption, .post__body img + em { display: block; font-style: normal; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.post__body figcaption, .post__body img + em { display: block; font-style: normal; margin-top: var(--space-xs); font-size: var(--text-md); color: var(--color-muted); }
 
 /* anything that scrolls sideways inside the column (code, a wide table) shows a soft shade
  * on the side that has more; the shade lifts once that edge is reached */
@@ -73,19 +69,18 @@
     var(--scroll-bg);
   scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent;
 }
-.post__body table { --scroll-bg: var(--color-paper); width: 100%; border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
+.post__body table { --scroll-bg: var(--color-paper); width: 100%; border-collapse: collapse; font-size: var(--text-md); display: block; overflow-x: auto; }
 .post__body th, .post__body td { vertical-align: top; padding: var(--space-xs) var(--space-md) var(--space-xs) 0; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .post__body thead th { border-bottom-color: var(--color-ink); color: var(--color-ink); }
 /* long display math scrolls inside its own box; the page never scrolls sideways */
 .post__body .katex-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-xs); -webkit-overflow-scrolling: touch; }
 .post__body .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }
 
-/* wide figures (class "figure-wide"): the diagrams are drawn about 1300px wide, so they take the
- * container (up to 1312px) and stay centred on the text's axis. Click opens the file full size;
+/* figures (class "figure-wide"): the same width as the text. Click opens the file full size;
  * on narrow screens the image keeps a readable width and scrolls sideways in its own box. */
-.post__body > figure.figure-wide { grid-column: wide; margin-block: var(--space-xl); }
+.post__body > figure.figure-wide { margin-block: var(--space-xl); }
 .post__body > figure.figure-wide + * { margin-top: 0; }
-.post__body figure.figure-wide figcaption { max-width: var(--measure); margin-top: var(--space-sm); }
+.post__body figure.figure-wide figcaption { margin-top: var(--space-sm); }
 .figure-wide__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-figure); }
 .figure-wide__scroll a { display: block; }
 .post__body .figure-wide__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: var(--color-figure); }
@@ -97,7 +92,7 @@
 .post__body :not(pre) > code { padding: 0.1em 0.35em; border-radius: 6px; background: var(--color-paper-3); color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
 .post__body div.highlighter-rouge, .post__body pre { border-radius: 10px; }
 .post__body pre { --scroll-bg: var(--color-paper-2); margin: 0; padding: var(--space-md) var(--space-lg); overflow-x: auto; border: var(--rule-hair) solid var(--color-rule); line-height: 1.6; tab-size: 4; }
-.post__body pre code { font-size: var(--text-sm); }
+.post__body pre code { font-size: 0.9375rem; }
 
 /* rouge tokens, kept to the site's ink and one teal plus one warm tone */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch, .highlight .cp, .highlight .cpf { color: var(--color-muted); font-style: italic; }
@@ -117,7 +112,7 @@
   .post__body { font-size: var(--text-md); }
   .post__body th, .post__body td { min-width: 8.5rem; }
   .post__body th:first-child, .post__body td:first-child { min-width: 7rem; }
-  .post__body pre { padding: var(--space-sm) var(--space-md); margin-inline: calc(var(--gutter) * -1); border-radius: 0; border-inline: 0; }
+  .post__body pre { padding: var(--space-sm) var(--space-md); }
   .post__body .figure-wide__scroll img { width: 960px; max-width: none; }
 }
 

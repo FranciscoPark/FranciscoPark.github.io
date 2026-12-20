@@ -1,0 +1,15 @@
+{% if include.home %}{% assign h = "" %}{% else %}{% assign h = "/" | relative_url %}{% endif %}{% assign blog_url = "/blog/" | relative_url %}
+<header class="pill-nav">
+  <div class="pill-nav__bar">
+    <a class="pill-nav__mark" href="{% if include.home %}#top{% else %}{{ h }}{% endif %}"><span class="l-en">{{ d.sidebar.name }}</span><span class="l-ko">박종연</span></a>
+    <nav class="pill-nav__links" aria-label="Sections">
+      <a class="l-en" href="{{ h }}#papers-en">Papers</a><a class="l-en" href="{{ h }}#projects-en">Projects</a><a class="l-en" href="{{ h }}#timeline-en">Timeline</a><a class="l-en pill-nav__blog" href="{{ blog_url }}"{% if include.blog %} aria-current="page"{% endif %}>Blog</a>
+      <a class="l-ko" href="{{ h }}#papers-ko">논문</a><a class="l-ko" href="{{ h }}#projects-ko">프로젝트</a><a class="l-ko" href="{{ h }}#timeline-ko">Timeline</a><a class="l-ko pill-nav__blog" href="{{ blog_url }}"{% if include.blog %} aria-current="page"{% endif %}>블로그</a>
+    </nav>
+    <nav class="language-switcher" aria-label="Language">
+      <button type="button" data-language="en" class="active">EN</button>
+      <button type="button" data-language="ko">KR</button>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="mailto:{{ d.sidebar.email }}"><span class="l-en">Email</span><span class="l-ko">이메일</span></a>
+  </div>
+</header>

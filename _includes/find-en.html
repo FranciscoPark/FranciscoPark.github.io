@@ -1,0 +1,1 @@
+{% comment %} Sets `en` to the English version of include.post (same file name in _posts_en), or false. {% endcomment %}{% assign en = false %}{% assign en_base = include.post.path | split: "/" | last %}{% for e in site.posts_en %}{% assign e_base = e.path | split: "/" | last %}{% if e_base == en_base %}{% assign en = e %}{% endif %}{% endfor %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% assign d = site.data.data %}
+  {% if page.title_en %}{% assign t_en = page.title_en | append: ", " | append: d.sidebar.name %}{% else %}{% assign t_en = page.title | append: ", " | append: d.sidebar.name %}{% endif %}
+  {% assign t_ko = page.title | append: ", 박종연" %}
+  <title>{{ t_en }}</title>
+  <meta name="description" content="{{ page.summary_en | default: page.summary | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.querySelector('.blog-main'), { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '$$', right: '$$', display: true }] })"></script>
+  {% endif %}
+</head>
+<body class="blog-page" data-title-en="{{ t_en | escape }}" data-title-ko="{{ t_ko | escape }}">
+
+{% include pill-nav.html blog=true %}
+
+<main class="blog-main">
+{{ content }}
+</main>
+
+<div class="l-en">{% include close.html lang="en" %}</div>
+<div class="l-ko">{% include close.html lang="ko" %}</div>
+
+<script>
+  (() => {
+    document.documentElement.classList.remove('no-js');
+    const buttons = document.querySelectorAll('[data-language]');
+    const titles = { en: document.body.dataset.titleEn, ko: document.body.dataset.titleKo };
+    const store = {
+      get: () => { try { return localStorage.getItem('profile-language'); } catch { return null; } },
+      set: (v) => { try { localStorage.setItem('profile-language', v); } catch {} },
+    };
+    const setLanguage = (language) => {
+      document.documentElement.lang = language === 'ko' ? 'ko' : 'en';
+      document.title = titles[language] || titles.en;
+      buttons.forEach((button) => button.classList.toggle('active', button.dataset.language === language));
+      store.set(language);
+      document.dispatchEvent(new CustomEvent('blog:language', { detail: language }));
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+    setLanguage(store.get() || 'en');
+  })();
+</script>
+
+</body>
+</html>

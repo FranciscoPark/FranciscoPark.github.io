@@ -1,5 +1,13 @@
-/* Blog: the list reuses the papers' ruled rows; a post keeps the site's 4/8 split,
- * meta on the left and the article in the right column at a reading measure. */
+/* Hallmark · redesign: polish (post layout only) · built: the project · theme: Ink, kept from site.css · genre: editorial · v2.0.0 */
+/* Hallmark · critique: the post read as two layouts, a 680px column pushed right of a full-width figure; now one centred axis, figures break out evenly, captions sit on the figure's edge · weakest: diagrams on phones still need a sideways swipe */
+
+:root {
+  --color-figure: var(--color-paper);
+  --color-scroll-shade: oklch(20% 0 0 / 0.18);
+  --color-code-keyword: oklch(44% 0.095 188); --color-code-string: oklch(46% 0.1 55); --color-code-number: oklch(46% 0.12 300);
+}
+
+/* Blog: the list reuses the papers' ruled rows. */
 
 .blog-hero h1 { font-size: clamp(3rem, 5vw + 1rem, 5.25rem); }
 .post-list h3 a { text-decoration: none; }
@@ -10,25 +18,38 @@
 .post-list + .post-list__empty { margin-top: calc(var(--rule-hair) * -1); }
 .post__tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-sm); }
 
-/* post */
-.post { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); padding-top: var(--space-3xl); }
-.post__head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: var(--space-lg); padding-bottom: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-ink); margin-bottom: var(--space-2xl); }
-.post__meta { display: grid; gap: var(--space-sm); align-content: start; }
+/* post: one centred axis. Text, headings, tables and code share a reading column;
+ * wide figures break out of it by the same amount on both sides, to the container,
+ * and their captions start at the figure's own left edge. */
+.post {
+  --measure: 44rem;
+  display: grid; grid-template-columns: [wide-start] minmax(0, 1fr) [text-start] minmax(0, var(--measure)) [text-end] minmax(0, 1fr) [wide-end];
+  padding-top: var(--space-3xl);
+}
+.post__head, .post__body, .post__back--end { grid-column: wide; display: grid; grid-template-columns: subgrid; }
+.post__head > *, .post__body > *, .post__back--end > * { grid-column: text; min-width: 0; }
+
+.post__head { row-gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.post__head::after { content: ""; grid-column: text; height: 0; margin-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+.post__head h1 { font-size: clamp(2rem, 2vw + 1.25rem, 3rem); line-height: 1.15; max-width: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
 .post__meta .venue { color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); }
 .post__meta .post__tags { margin-top: 0; }
-.post__head h1 { font-size: var(--text-display-s); max-width: 24ch; }
 .post__back { font-size: var(--text-sm); }
 .post__back a { text-decoration: none; }
 .post__back a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
-.post__back--end { grid-column: 2; max-width: 70ch; margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.post__back--end { margin-top: var(--space-2xl); }
+.post__back--end > a { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 
-.post__body { grid-column: 2; min-width: 0; max-width: 70ch; font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); }
+.post__body { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); }
 .post__body > * + * { margin-top: var(--space-md); }
 .post__body p { max-width: none; }
 .post__body { word-break: keep-all; overflow-wrap: break-word; }
 .post__body pre, .post__body pre code { word-break: normal; overflow-wrap: normal; }
-.post__body h2 { font-size: var(--text-2xl); max-width: none; margin-top: var(--space-2xl); letter-spacing: -0.02em; line-height: 1.2; }
-.post__body h3 { font-size: var(--text-xl); max-width: none; margin-top: var(--space-xl); letter-spacing: -0.01em; }
+/* inline code and the Korean particle or bracket around it wrap as one word (set by the script in post.html) */
+.post__body .nobr, .post__body .nobr code { white-space: nowrap; }
+.post__body h2 { font-size: var(--text-2xl); max-width: none; margin-top: var(--space-2xl); letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+.post__body h3 { font-size: var(--text-xl); max-width: none; margin-top: var(--space-xl); letter-spacing: -0.01em; line-height: 1.3; text-wrap: balance; }
 .post__body h4 { margin: var(--space-lg) 0 0; font-size: var(--text-md); color: var(--color-ink); }
 .post__body a { font-weight: 600; text-decoration-color: var(--color-accent); }
 .post__body ul, .post__body ol { padding-left: 1.4em; }
@@ -40,57 +61,64 @@
 .post__body img { border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
 .post__body figure { margin-inline: 0; }
 .post__body figcaption, .post__body img + em { display: block; font-style: normal; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.post__body table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
+
+/* anything that scrolls sideways inside the column (code, a wide table) shows a soft shade
+ * on the side that has more; the shade lifts once that edge is reached */
+.post__body pre, .post__body table {
+  background:
+    linear-gradient(to right, var(--scroll-bg) 30%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--scroll-bg) 30%, transparent) right / 48px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--color-scroll-shade), transparent) left / 20px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--color-scroll-shade), transparent) right / 20px 100% no-repeat scroll,
+    var(--scroll-bg);
+  scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent;
+}
+.post__body table { --scroll-bg: var(--color-paper); width: 100%; border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
 .post__body th, .post__body td { vertical-align: top; padding: var(--space-xs) var(--space-md) var(--space-xs) 0; text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .post__body thead th { border-bottom-color: var(--color-ink); color: var(--color-ink); }
 /* long display math scrolls inside its own box; the page never scrolls sideways */
 .post__body .katex-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-xs); -webkit-overflow-scrolling: touch; }
 .post__body .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }
 
-/* wide figures (class "figure-wide"): break out of the text column to the full content width, captions stay on the text column.
-   Click opens the file full size; on narrow screens the image keeps a readable width and scrolls sideways in its own box. */
-.post { container-type: inline-size; }
-.post__body figure.figure-wide { margin-block: var(--space-lg); width: 100cqw; margin-left: calc(-1 * ((100cqw - var(--gap-columns)) / 3 + var(--gap-columns))); }
-.post__body figure.figure-wide figcaption { max-width: 70ch; margin-left: calc((100cqw - var(--gap-columns)) / 3 + var(--gap-columns)); }
-.figure-wide__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: #fff; }
+/* wide figures (class "figure-wide"): the diagrams are drawn about 1300px wide, so they take the
+ * container (up to 1312px) and stay centred on the text's axis. Click opens the file full size;
+ * on narrow screens the image keeps a readable width and scrolls sideways in its own box. */
+.post__body > figure.figure-wide { grid-column: wide; margin-block: var(--space-xl); }
+.post__body > figure.figure-wide + * { margin-top: 0; }
+.post__body figure.figure-wide figcaption { max-width: var(--measure); margin-top: var(--space-sm); }
+.figure-wide__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-figure); }
 .figure-wide__scroll a { display: block; }
-.post__body .figure-wide__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: #fff; }
-.post__body .figure-wide__label { margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); }
+.post__body .figure-wide__scroll img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: var(--color-figure); }
+.post__body .figure-wide__label { margin: var(--space-lg) 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
 .post__body .figure-wide__label:first-child { margin-top: 0; }
-@media (max-width: 60rem) {
-  .post__body figure.figure-wide { margin-left: 0; }
-  .post__body figure.figure-wide figcaption { margin-left: 0; }
-  .post__body .figure-wide__scroll img { width: 960px; max-width: none; }
-}
 
 /* code */
 .post__body code { font-family: var(--font-outlier); font-size: 0.875em; }
-.post__body :not(pre) > code { padding: 0.1em 0.35em; border-radius: 6px; background: var(--color-paper-3); color: var(--color-ink); word-break: break-word; }
+.post__body :not(pre) > code { padding: 0.1em 0.35em; border-radius: 6px; background: var(--color-paper-3); color: var(--color-ink); word-break: keep-all; overflow-wrap: anywhere; }
 .post__body div.highlighter-rouge, .post__body pre { border-radius: 10px; }
-.post__body pre { margin: 0; padding: var(--space-md) var(--space-lg); overflow-x: auto; background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); line-height: 1.6; tab-size: 4; }
+.post__body pre { --scroll-bg: var(--color-paper-2); margin: 0; padding: var(--space-md) var(--space-lg); overflow-x: auto; border: var(--rule-hair) solid var(--color-rule); line-height: 1.6; tab-size: 4; }
 .post__body pre code { font-size: var(--text-sm); }
 
 /* rouge tokens, kept to the site's ink and one teal plus one warm tone */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch, .highlight .cp, .highlight .cpf { color: var(--color-muted); font-style: italic; }
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kc, .highlight .kr, .highlight .kt, .highlight .kp, .highlight .ow { color: oklch(44% 0.095 188); font-weight: 600; }
-.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss, .highlight .sa, .highlight .dl { color: oklch(46% 0.1 55); }
-.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: oklch(46% 0.12 300); }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kc, .highlight .kr, .highlight .kt, .highlight .kp, .highlight .ow { color: var(--color-code-keyword); font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss, .highlight .sa, .highlight .dl { color: var(--color-code-string); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: var(--color-code-number); }
 .highlight .nf, .highlight .fm, .highlight .nc, .highlight .nn { color: var(--color-ink); font-weight: 600; }
-.highlight .nb, .highlight .bp, .highlight .nd { color: oklch(44% 0.095 188); }
+.highlight .nb, .highlight .bp, .highlight .nd { color: var(--color-code-keyword); }
 .highlight .o, .highlight .p { color: var(--color-ink-2); }
 .highlight .err { color: var(--color-error); }
 .highlight .gd { color: var(--color-error); } .highlight .gi { color: var(--color-success); }
 
 @media (max-width: 60rem) {
-  .post { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-2xl); }
-  .post__head { grid-template-columns: minmax(0, 1fr); }
-  .post__body, .post__back--end { grid-column: 1; }
+  .post { padding-top: var(--space-2xl); }
 }
 @media (max-width: 40rem) {
   .post__body { font-size: var(--text-md); }
   .post__body th, .post__body td { min-width: 8.5rem; }
   .post__body th:first-child, .post__body td:first-child { min-width: 7rem; }
   .post__body pre { padding: var(--space-sm) var(--space-md); margin-inline: calc(var(--gutter) * -1); border-radius: 0; border-inline: 0; }
+  .post__body .figure-wide__scroll img { width: 960px; max-width: none; }
 }
 
 /* category chips above the list */

@@ -5,19 +5,17 @@ layout: blog
 {% assign blog_url = "/blog/" | relative_url %}
 <article class="post container">
   <header class="post__head">
+    <p class="post__back"><a href="{{ blog_url }}"><span class="l-en">&larr; All posts</span><span class="l-ko">&larr; 글 목록</span></a></p>
+    {% if en %}
+    <h1 class="l-en">{{ en.title }}</h1>
+    <h1 class="l-ko" lang="ko">{{ page.title }}</h1>
+    {% else %}
+    <h1 lang="ko">{{ page.title }}</h1>
+    {% endif %}
     <div class="post__meta">
-      <p class="post__back"><a href="{{ blog_url }}"><span class="l-en">&larr; All posts</span><span class="l-ko">&larr; 글 목록</span></a></p>
       <p class="venue"><time datetime="{{ page.date | date: '%Y-%m-%d' }}"><span class="l-en">{{ page.date | date: "%b %-d, %Y" }}</span><span class="l-ko">{{ page.date | date: "%Y.%m.%d" }}</span></time></p>
       {% if page.tags.size > 0 %}
       <p class="post__tags">{% for tag in page.tags %}<a class="tag tag--link" href="{{ blog_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}</p>
-      {% endif %}
-    </div>
-    <div>
-      {% if en %}
-      <h1 class="l-en">{{ en.title }}</h1>
-      <h1 class="l-ko" lang="ko">{{ page.title }}</h1>
-      {% else %}
-      <h1 lang="ko">{{ page.title }}</h1>
       {% endif %}
     </div>
   </header>
@@ -33,3 +31,39 @@ layout: blog
 
   <p class="post__back post__back--end"><a href="{{ blog_url }}"><span class="l-en">&larr; All posts</span><span class="l-ko">&larr; 글 목록</span></a></p>
 </article>
+
+<script>
+  // Korean wraps at word (eojeol) boundaries, but browsers still break a word where Hangul touches
+  // a bracket, a quote, a digit, latin or inline code: 방향(극성)이, `retrieve()`는. Bind each such
+  // short word into one unbreakable run; long ones keep their normal break points.
+  (() => {
+    const MAX = 18;
+    const hangul = /[가-힣]/, mixed = /[^가-힣.,!?]/;
+    const bind = (nodes) => { const span = document.createElement('span'); span.className = 'nobr'; nodes[0].before(span); span.append(...nodes); return span; };
+    document.querySelectorAll('.post__body :not(pre) > code').forEach((code) => {
+      if (code.closest('.nobr') || code.textContent.length > MAX) return;
+      const prev = code.previousSibling, next = code.nextSibling;
+      const before = prev && prev.nodeType === 3 ? (prev.data.match(/\S+$/) || [''])[0] : '';
+      const after = next && next.nodeType === 3 ? (next.data.match(/^\S+/) || [''])[0] : '';
+      if (!before && !after) return;
+      const parts = [code];
+      if (before && (before + code.textContent + after).length <= MAX) parts.unshift(prev.splitText(prev.data.length - before.length));
+      if (after) { next.splitText(after.length); parts.push(next); }
+      bind(parts);
+    });
+    const walker = document.createTreeWalker(document.querySelector('.post__body') || document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.parentElement.closest('pre, code, .nobr, script, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach((node) => {
+      const words = node.data.split(/(\s+)/);
+      if (!words.some((w) => w.length <= MAX && hangul.test(w) && mixed.test(w))) return;
+      const frag = document.createDocumentFragment();
+      words.forEach((w) => {
+        if (w.length <= MAX && hangul.test(w) && mixed.test(w)) { const span = document.createElement('span'); span.className = 'nobr'; span.textContent = w; frag.append(span); }
+        else if (w) frag.append(w);
+      });
+      node.replaceWith(frag);
+    });
+  })();
+</script>

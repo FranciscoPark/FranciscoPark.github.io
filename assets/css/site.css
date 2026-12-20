@@ -25,6 +25,8 @@ a { font-weight: 600; color: var(--color-ink); text-decoration-color: var(--colo
 a:hover { text-decoration-color: var(--color-accent); }
 a:active { color: var(--color-accent); }
 html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
+/* Korean breaks at word (eojeol) boundaries, never mid-word */
+[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
 
 /* nav: the floating pill */
 .pill-nav {
@@ -42,6 +44,7 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
 .pill-nav__links { display: flex; gap: var(--space-md); }
 .pill-nav__links a { font-size: var(--text-sm); text-decoration: none; white-space: nowrap; }
 .pill-nav__links a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+.pill-nav__links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
 
 .language-switcher { display: flex; gap: var(--space-3xs); padding: var(--space-3xs); border-radius: var(--radius-pill); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
 .language-switcher button {
@@ -173,7 +176,7 @@ html:lang(ko) .l-en, html:not(:lang(ko)) .l-ko { display: none; }
   .facts, .trio { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .split { gap: var(--space-2xl); }
   .split > div:last-child { position: static; }
-  .pill-nav__links { display: none; }
+  .pill-nav__links a:not(.pill-nav__blog) { display: none; }
 }
 @media (max-width: 40rem) {
   .pill-nav__bar { gap: var(--space-sm); padding-left: var(--space-md); }

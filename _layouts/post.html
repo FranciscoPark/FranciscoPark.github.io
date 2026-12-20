@@ -1,0 +1,36 @@
+---
+layout: blog
+---
+{% include find-en.html post=page %}
+{% assign blog_url = "/blog/" | relative_url %}
+<article class="post container">
+  <header class="post__head">
+    <div class="post__meta">
+      <p class="post__back"><a href="{{ blog_url }}"><span class="l-en">&larr; All posts</span><span class="l-ko">&larr; 글 목록</span></a></p>
+      <p class="venue"><time datetime="{{ page.date | date: '%Y-%m-%d' }}"><span class="l-en">{{ page.date | date: "%b %-d, %Y" }}</span><span class="l-ko">{{ page.date | date: "%Y.%m.%d" }}</span></time></p>
+      {% if page.tags.size > 0 or page.sample %}
+      <p class="post__tags">{% if page.sample %}<span class="tag tag--out"><span class="l-en">Sample</span><span class="l-ko">샘플</span></span>{% endif %}{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+      {% endif %}
+    </div>
+    <div>
+      {% if en %}
+      <h1 class="l-en">{{ en.title }}</h1>
+      <h1 class="l-ko" lang="ko">{{ page.title }}</h1>
+      {% else %}
+      <h1 lang="ko">{{ page.title }}</h1>
+      <p class="post__notice l-en">This post is in Korean only for now. An English version will follow.</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="post__body{% if en %} l-ko{% endif %}" lang="ko">
+{{ content }}
+  </div>
+  {% if en %}
+  <div class="post__body l-en" lang="en">
+{{ en.content | markdownify }}
+  </div>
+  {% endif %}
+
+  <p class="post__back post__back--end"><a href="{{ blog_url }}"><span class="l-en">&larr; All posts</span><span class="l-ko">&larr; 글 목록</span></a></p>
+</article>

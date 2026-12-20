@@ -5,3 +5,15 @@ plugins:
   - jekyll-seo-tag
 
 exclude: [vendor, Gemfile, Gemfile.lock, README.md]
+
+# Blog: Korean posts live in _posts and own the URL; an English version, when
+# written, goes in _posts_en under the same file name (see README).
+collections:
+  posts_en:
+    output: false
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      permalink: /blog/:title/

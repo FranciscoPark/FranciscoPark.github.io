@@ -45,6 +45,7 @@
       document.title = titles[language] || titles.en;
       buttons.forEach((button) => button.classList.toggle('active', button.dataset.language === language));
       store.set(language);
+      document.dispatchEvent(new CustomEvent('blog:language', { detail: language }));
     };
     buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
     setLanguage(store.get() || 'en');

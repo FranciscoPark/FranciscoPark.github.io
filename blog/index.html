@@ -9,40 +9,97 @@ summary_en: Notes on LLMs, data and the systems around them.
   <div class="hero__head">
     <h1><span class="l-en">Blog</span><span class="l-ko">블로그</span></h1>
     <div class="hero__aside">
-      <p class="lead"><span class="l-en">Notes on LLMs, data and the systems around them. Written in Korean first; English versions follow.</span><span class="l-ko">LLM, 데이터, 그리고 그것을 둘러싼 시스템에 대한 기록입니다. 한국어로 먼저 쓰고, 영어판은 뒤이어 올립니다.</span></p>
+      <p class="lead"><span class="l-en">Notes on LLMs, data and the systems around them.</span><span class="l-ko" lang="ko">LLM, 데이터, 그리고 그것을 둘러싼 시스템에 대한 기록입니다.</span></p>
     </div>
   </div>
 </section>
 
+{% comment %} KR lists every post; EN lists only posts that have an English version in _posts_en. {% endcomment %}
+{% assign en_count = 0 %}
 <section class="section section--tight container">
   {% if site.posts.size > 0 %}
-  <ol class="rows papers post-list">
+  <nav class="tag-filter" aria-label="Categories" hidden></nav>
+  <ol class="rows post-list">
     {% for post in site.posts %}
     {% include find-en.html post=post %}
-    <li>
+    {% if en %}{% assign en_count = en_count | plus: 1 %}{% endif %}
+    <li{% unless en %} class="l-ko"{% endunless %} data-tags="{{ post.tags | join: '|' | escape }}">
       <div>
         <p class="venue"><time datetime="{{ post.date | date: '%Y-%m-%d' }}"><span class="l-en">{{ post.date | date: "%b %-d, %Y" }}</span><span class="l-ko">{{ post.date | date: "%Y.%m.%d" }}</span></time></p>
       </div>
       <div>
         {% if en %}
         <h3 class="l-en"><a href="{{ post.url | relative_url }}">{{ en.title }}</a></h3>
-        <h3 class="l-ko" lang="ko"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
         {% if en.summary %}<p class="l-en">{{ en.summary }}</p>{% endif %}
-        {% if post.summary %}<p class="l-ko" lang="ko">{{ post.summary }}</p>{% endif %}
-        {% else %}
-        <h3 lang="ko"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        {% if post.summary %}<p lang="ko">{{ post.summary }}</p>{% endif %}
         {% endif %}
-        {% if post.tags.size > 0 %}<p class="post__tags">{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>{% endif %}
-      </div>
-      <div class="state">
-        {% if post.sample %}<span class="tag tag--out"><span class="l-en">Sample</span><span class="l-ko">샘플</span></span>{% endif %}
-        {% unless en %}<span class="tag l-en">Korean only</span>{% endunless %}
+        <h3 class="l-ko" lang="ko"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {% if post.summary %}<p class="l-ko" lang="ko">{{ post.summary }}</p>{% endif %}
+        {% if post.tags.size > 0 %}<p class="post__tags">{% for tag in post.tags %}<a class="tag tag--link" href="?tag={{ tag | url_encode }}" data-tag="{{ tag | escape }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
       </div>
     </li>
     {% endfor %}
   </ol>
-  {% else %}
-  <p class="meta"><span class="l-en">No posts yet.</span><span class="l-ko">아직 글이 없습니다.</span></p>
   {% endif %}
+  {% if site.posts.size == 0 %}<p class="post-list__empty l-ko" lang="ko">아직 올라온 글이 없습니다.</p>{% endif %}
+  {% if en_count == 0 %}<p class="post-list__empty l-en">No posts yet.</p>{% endif %}
+  <p class="post-list__empty post-list__none" hidden><span class="l-en">No posts in this category.</span><span class="l-ko" lang="ko">이 카테고리에는 아직 글이 없습니다.</span> <a href="./" data-tag=""><span class="l-en">Show all posts</span><span class="l-ko">전체 글 보기</span></a></p>
 </section>
+
+<script>
+  (() => {
+    // Category chips: built from the rows shown in the current language; ?tag=X filters and can be linked.
+    const nav = document.querySelector('.tag-filter');
+    if (!nav) return;
+    const rows = [...document.querySelectorAll('.post-list > li')];
+    const none = document.querySelector('.post-list__none');
+    const label = { en: 'All', ko: '전체' };
+    const lang = () => (document.documentElement.lang === 'ko' ? 'ko' : 'en');
+    const inLanguage = (row) => lang() === 'ko' || !row.classList.contains('l-ko');
+    const tagsOf = (row) => (row.dataset.tags ? row.dataset.tags.split('|') : []);
+    const current = () => new URLSearchParams(location.search).get('tag');
+
+    const render = () => {
+      const active = current();
+      const counts = new Map();
+      const pool = rows.filter(inLanguage);
+      pool.forEach((row) => tagsOf(row).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+      nav.hidden = pool.length === 0;
+      nav.replaceChildren();
+      const chip = (name, tag, count) => {
+        const a = document.createElement('a');
+        a.className = 'chip';
+        a.href = tag ? `?tag=${encodeURIComponent(tag)}` : './';
+        a.dataset.tag = tag || '';
+        if ((tag || null) === active) a.setAttribute('aria-current', 'true');
+        a.append(name);
+        const n = document.createElement('span');
+        n.className = 'chip__count';
+        n.textContent = count;
+        a.append(n);
+        nav.append(a);
+      };
+      chip(label[lang()], null, pool.length);
+      [...counts.keys()].sort((a, b) => a.localeCompare(b)).forEach((t) => chip(t, t, counts.get(t)));
+      let shown = 0;
+      rows.forEach((row) => {
+        const hit = !active || tagsOf(row).includes(active);
+        row.hidden = !hit;
+        if (hit && inLanguage(row)) shown += 1;
+      });
+      none.hidden = !(active && pool.length > 0 && shown === 0);
+    };
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('.tag-filter a, .post-list a[data-tag], .post-list__none a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const tag = link.dataset.tag;
+      history.pushState(null, '', tag ? `?tag=${encodeURIComponent(tag)}` : location.pathname);
+      render();
+      if (link.closest('.post-list')) nav.scrollIntoView({ block: 'nearest' });
+    });
+    window.addEventListener('popstate', render);
+    document.addEventListener('blog:language', render);
+    render();
+  })();
+</script>

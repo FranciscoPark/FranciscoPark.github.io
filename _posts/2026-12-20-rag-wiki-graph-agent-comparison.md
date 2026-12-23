@@ -510,3 +510,5 @@ uv run bok-wiki bench report                          # scores.jsonl, tables.md,
 | 에이전트 탐색 | 모델이 grep, read 같은 도구를 여러 번 호출하며 근거를 모으는 방식. |
 | 프롬프트 캐시 | 앞부분이 같은 요청이 다시 오면 그 부분을 싸게 읽는 기능. |
 | 블라인드 판정 | 어느 시스템의 답인지 가리고 채점하는 것. |
+
+이 글에서 확인하지 못한 질문 세 가지는 [2편: 후속 테스트 세 가지](/blog/rag-wiki-graph-followup-tests/)에서 다룬다.

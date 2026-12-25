@@ -7,6 +7,8 @@ tags: [Agent, RAG, LLM]
 
 이 실험에서는 다섯 개의 검색 시스템을 benchmark 50문항으로 분석했다. 분석 항목은 정확도, 비용, 속도다. 코드는 핵심 몇 줄만 싣고 나머지는 생략했다.
 
+코드: [github.com/FranciscoPark/bok-agent-benchmark](https://github.com/FranciscoPark/bok-agent-benchmark)
+
 ## 결과 요약
 
 | 시스템 | 평균 정답도 (0~2) | 2점 비율 |
